@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48" role="img" aria-label="Kingdom">
+  <style>
+    .word{fill:#14204a}
+    @media (prefers-color-scheme: dark){.word{fill:#f4efe3}}
+  </style>
+  <path d="M4 15l10 9 9-16 9 16 10-9-4 22H8z" fill="#c9972f"/>
+  <rect x="8" y="39" width="30" height="4" rx="2" fill="#c9972f"/>
+  <circle cx="4" cy="13" r="3" fill="#c9972f"/><circle cx="23" cy="6" r="3" fill="#c9972f"/><circle cx="42" cy="13" r="3" fill="#c9972f"/>
+  <text class="word" x="54" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" textLength="140" lengthAdjust="spacingAndGlyphs">Kingdom</text>
+</svg>

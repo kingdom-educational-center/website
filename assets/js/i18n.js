@@ -9,13 +9,13 @@ window.KINGDOM_I18N = {
     a11y: { skip: "Asosiy qismga oʻtish", mainNav: "Asosiy menyu", footerNav: "Pastki menyu", language: "Sayt tili", menu: "Menyu", telegram: "Telegram orqali yozish" },
     nav: { why: "Nega Kingdom", courses: "Kurslar", prices: "Narxlar", contacts: "Aloqa", faq: "Savol-javob", apply: "Ariza qoldirish" },
     hero: {
-      eyebrow: "Kingdom Educational Center",
-      title: "Bilim saltanati shu yerdan boshlanadi",
+      eyebrow: "Birinchi innovatsion maktab",
+      title: "Kelajagingiz bilimdan boshlanadi",
       text: "Tillar, matematika va bolalar uchun rivojlantiruvchi mashgʻulotlar. Sizga mos formatni tanlang: guruh, mini-guruh yoki individual darslar.",
       ctaTrial: "Bepul sinov darsiga yozilish",
       ctaCourses: "Kurslar",
     },
-    stats: { students: "oʻquvchi", teachers: "oʻqituvchi", years: "yillik tajriba" },
+    stats: { graduates: "bitiruvchi", subjects: "yoʻnalish", formats: "dars formati", days: "haftasiga 6 kun" },
     why: {
       title: "Nega aynan Kingdom?",
       sub: "Darslar natijaga, qulaylik esa oʻquvchiga moslangan.",
@@ -60,7 +60,7 @@ window.KINGDOM_I18N = {
       telegram: "Telegramʼda yozish", call: "Qoʻngʻiroq qilish", copy: "Matnni nusxalash", copied: "Nusxalandi", copyFail: "Matnni belgilab, qoʻlda nusxalang",
       again: "Formaga qaytish", messageLabel: "Ariza matni", messageHead: "Assalomu alaykum! Sinov darsiga yozilmoqchiman.",
     },
-    contacts: { title: "Filiallar va aloqa", sub: "Keling, koʻrishaylik yoki bizga yozing.", reach: "Biz bilan bogʻlaning", address: "Manzil", hours: "Ish vaqti", phone: "Telefon", email: "Email", map: "Xaritada ochish" },
+    contacts: { title: "Manzil va aloqa", sub: "Keling, koʻrishaylik yoki bizga yozing.", reach: "Biz bilan bogʻlaning", address: "Manzil", hours: "Ish vaqti", phone: "Telefon", email: "Email", bot: "Telegram-bot", map: "Xaritada ochish" },
     faq: {
       title: "Koʻp soʻraladigan savollar",
       items: [
@@ -72,7 +72,7 @@ window.KINGDOM_I18N = {
         { q: "IELTSga tayyorlaysizlarmi, sertifikat beriladimi?", a: "Ha, IELTS tayyorlov kursimiz bor. Rasmiy IELTS sertifikati vakolatli imtihon markazida topshirilgan imtihon natijasiga koʻra beriladi." },
       ],
     },
-    footer: { about: "Tillar, aniq fanlar va bolalar rivoji uchun taʼlim markazi." },
+    footer: { about: "Birinchi innovatsion maktab. Tillar, aniq fanlar va bolalar rivoji uchun taʼlim markazi." },
   },
 
   ru: {
@@ -84,13 +84,13 @@ window.KINGDOM_I18N = {
     a11y: { skip: "Перейти к содержимому", mainNav: "Главное меню", footerNav: "Меню в подвале", language: "Язык сайта", menu: "Меню", telegram: "Написать в Telegram" },
     nav: { why: "Почему мы", courses: "Курсы", prices: "Цены", contacts: "Контакты", faq: "Вопросы", apply: "Оставить заявку" },
     hero: {
-      eyebrow: "Kingdom Educational Center",
-      title: "Королевство знаний начинается здесь",
+      eyebrow: "Первая инновационная школа",
+      title: "Будущее начинается со знаний",
       text: "Языки, математика и развивающие занятия для детей. Выберите удобный формат: группа, мини-группа или индивидуальные уроки.",
       ctaTrial: "Записаться на бесплатный пробный урок",
       ctaCourses: "Курсы",
     },
-    stats: { students: "учеников", teachers: "преподавателей", years: "лет опыта" },
+    stats: { graduates: "выпускников", subjects: "направлений", formats: "формата занятий", days: "6 дней в неделю" },
     why: {
       title: "Почему выбирают Kingdom?",
       sub: "Занятия нацелены на результат и удобны для ученика.",
@@ -135,7 +135,7 @@ window.KINGDOM_I18N = {
       telegram: "Написать в Telegram", call: "Позвонить", copy: "Скопировать текст", copied: "Скопировано", copyFail: "Выделите текст и скопируйте вручную",
       again: "Вернуться к форме", messageLabel: "Текст заявки", messageHead: "Здравствуйте! Хочу записаться на пробный урок.",
     },
-    contacts: { title: "Филиалы и контакты", sub: "Приходите в гости или напишите нам.", reach: "Связаться с нами", address: "Адрес", hours: "Часы работы", phone: "Телефон", email: "Эл. почта", map: "Открыть на карте" },
+    contacts: { title: "Адрес и контакты", sub: "Приходите в гости или напишите нам.", reach: "Связаться с нами", address: "Адрес", hours: "Часы работы", phone: "Телефон", email: "Эл. почта", bot: "Telegram-бот", map: "Открыть на карте" },
     faq: {
       title: "Частые вопросы",
       items: [
@@ -147,7 +147,7 @@ window.KINGDOM_I18N = {
         { q: "Готовите к IELTS? Выдаётся ли сертификат?", a: "Да, у нас есть курс подготовки к IELTS. Официальный сертификат IELTS выдаётся по результатам экзамена, сданного в авторизованном центре." },
       ],
     },
-    footer: { about: "Учебный центр: языки, точные науки и развитие детей." },
+    footer: { about: "Первая инновационная школа. Учебный центр: языки, точные науки и развитие детей." },
   },
 
   en: {
@@ -159,13 +159,13 @@ window.KINGDOM_I18N = {
     a11y: { skip: "Skip to content", mainNav: "Main menu", footerNav: "Footer menu", language: "Site language", menu: "Menu", telegram: "Message us on Telegram" },
     nav: { why: "Why Kingdom", courses: "Courses", prices: "Prices", contacts: "Contacts", faq: "FAQ", apply: "Apply now" },
     hero: {
-      eyebrow: "Kingdom Educational Center",
-      title: "Your kingdom of knowledge starts here",
+      eyebrow: "First Innovative School",
+      title: "Your future starts with knowledge",
       text: "Languages, mathematics and development classes for children. Pick the format that suits you: group, mini-group or one-to-one lessons.",
       ctaTrial: "Book a free trial lesson",
       ctaCourses: "Courses",
     },
-    stats: { students: "students", teachers: "teachers", years: "years of experience" },
+    stats: { graduates: "graduates", subjects: "subjects", formats: "study formats", days: "6 days a week" },
     why: {
       title: "Why choose Kingdom?",
       sub: "Lessons built around results, organised around the learner.",
@@ -210,7 +210,7 @@ window.KINGDOM_I18N = {
       telegram: "Message on Telegram", call: "Call us", copy: "Copy text", copied: "Copied", copyFail: "Select the text and copy it manually",
       again: "Back to the form", messageLabel: "Application text", messageHead: "Hello! I would like to book a trial lesson.",
     },
-    contacts: { title: "Branches and contacts", sub: "Visit us or drop us a message.", reach: "Get in touch", address: "Address", hours: "Opening hours", phone: "Phone", email: "Email", map: "Open in map" },
+    contacts: { title: "Location and contacts", sub: "Visit us or drop us a message.", reach: "Get in touch", address: "Address", hours: "Opening hours", phone: "Phone", email: "Email", bot: "Telegram bot", map: "Open in map" },
     faq: {
       title: "Frequently asked questions",
       items: [
@@ -222,6 +222,6 @@ window.KINGDOM_I18N = {
         { q: "Do you prepare for IELTS? Is there a certificate?", a: "Yes, we offer IELTS preparation. The official IELTS certificate is issued based on an exam taken at an authorised test centre." },
       ],
     },
-    footer: { about: "An education centre for languages, exact sciences and children's development." },
+    footer: { about: "First Innovative School. An education centre for languages, exact sciences and children's development." },
   },
 };

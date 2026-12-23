@@ -64,7 +64,12 @@
   let selected = null; // course id picked from the hero chips
 
   function renderStats() {
-    const stats = Object.assign({}, config.stats, { courses: String(config.courses.length) });
+    const stats = {
+      graduates: config.stats.graduates,
+      subjects: String(config.courses.length),
+      formats: "3",
+      days: config.stats.days[lang],
+    };
     $("#stats").replaceChildren(...Object.entries(stats).map(([key, value]) =>
       el("div", { class: "stat" }, el("dt", {}, t("stats." + key)), el("dd", {}, value))));
   }
@@ -192,13 +197,20 @@
           el("dt", {}, t("contacts.phone")), el("dd", {}, el("a", { href: telHref(b.phone) }, b.phone))),
         external(b.mapUrl, t("contacts.map"), "btn btn--ghost"))));
 
-    $$("[data-contacts]").forEach((list) => list.replaceChildren(
-      el("li", {}, el("span", {}, t("contacts.phone")), el("a", { href: telHref(c.phone) }, c.phone)),
-      el("li", {}, el("span", {}, "Telegram"), external(c.telegram, "@" + c.telegram.split("/").pop())),
-      el("li", {}, el("span", {}, "Instagram"), external(c.instagram, "@" + c.instagram.split("/").filter(Boolean).pop())),
-      el("li", {}, el("span", {}, t("contacts.email")), el("a", { href: "mailto:" + c.email }, c.email))));
+    // missing values are simply not rendered
+    const row = (label, link) => el("li", {}, el("span", {}, label), link);
+    const phone = (value) => value && row(t("contacts.phone"), el("a", { href: telHref(value) }, value));
+    const social = (label, url) => url && row(label, external(url, "@" + url.split("/").filter(Boolean).pop()));
+    $$("[data-contacts]").forEach((list) => list.replaceChildren(...[
+      phone(c.phone),
+      phone(c.phone2),
+      social("Telegram", c.telegram),
+      social(t("contacts.bot"), c.telegramBot),
+      social("Instagram", c.instagram),
+      c.email && row(t("contacts.email"), el("a", { href: "mailto:" + c.email }, c.email)),
+    ].filter(Boolean)));
 
-    $("#fab").href = c.telegram;
+    $("#fab").href = c.telegramBot || c.telegram;
     $("#fabCall").href = telHref(c.phone);
   }
 
@@ -385,7 +397,7 @@
 
   function contactButtons() {
     return [
-      external(config.contacts.telegram, t("form.telegram"), "btn btn--gold"),
+      external(config.contacts.telegramBot || config.contacts.telegram, t("form.telegram"), "btn btn--gold"),
       el("a", { href: telHref(config.contacts.phone), class: "btn btn--ghost" }, t("form.call")),
     ];
   }

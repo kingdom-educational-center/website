@@ -1,6 +1,6 @@
 /*
- * Kingdom Educational Center — saytdagi barcha o‘zgaruvchan biznes maʼlumotlar.
- * "TODO" belgisi bor qiymatlarni haqiqiy maʼlumot bilan almashtiring.
+ * Kingdom Education — saytdagi barcha oʻzgaruvchan biznes maʼlumotlar.
+ * Boʻsh qoldirilgan (yoki oʻchirilgan) kontakt saytda koʻrsatilmaydi.
  */
 window.KINGDOM_CONFIG = {
   // Arizalar yuboriladigan server manzili (POST JSON). null boʻlsa, foydalanuvchiga
@@ -8,28 +8,33 @@ window.KINGDOM_CONFIG = {
   // DIQQAT: bu yerga hech qachon bot token yozmang — fayl hammaga ochiq.
   LEAD_ENDPOINT: null,
 
+  // Yoʻnalishlar va formatlar soni avtomatik hisoblanadi.
   stats: {
-    students: "XX+", // TODO: real number (oʻquvchilar soni)
-    teachers: "XX+", // TODO: real number (oʻqituvchilar soni)
-    years: "XX",     // TODO: real number (necha yildan beri ishlaydi)
+    graduates: "4000+",
+    days: { uz: "Du–Sha", ru: "Пн–Сб", en: "Mon–Sat" },
   },
 
   contacts: {
-    phone: "+998 XX XXX XX XX",                               // TODO
-    telegram: "https://t.me/kingdom_edu_TODO",                // TODO
-    instagram: "https://instagram.com/kingdom_edu_TODO",      // TODO
-    email: "info@example.com",                                // TODO
+    phone: "+998 93 500 22 00",
+    phone2: "+998 95 195 22 00",
+    telegram: "https://t.me/kingdomedu",               // kanal
+    telegramBot: "https://t.me/kingdomedu_supportbot", // arizalar va savollar
+    instagram: "https://instagram.com/kingdom_edu",
+    email: "",
   },
 
   // Filiallar. Yangi filial qoʻshish uchun blokni nusxalang.
   branches: [
     {
-      // TODO: haqiqiy filial maʼlumotlari
-      name: { uz: "Kingdom — filial nomi (TODO)", ru: "Kingdom — название филиала (TODO)", en: "Kingdom — branch name (TODO)" },
-      address: { uz: "Manzil kiritiladi (TODO)", ru: "Здесь будет адрес (TODO)", en: "Address goes here (TODO)" },
-      hours: { uz: "Ish vaqti kiritiladi (TODO)", ru: "Здесь будут часы работы (TODO)", en: "Opening hours go here (TODO)" },
-      phone: "+998 XX XXX XX XX",                  // TODO
-      mapUrl: "https://maps.google.com/?q=TODO",   // TODO
+      name: { uz: "Kingdom Education — Chilonzor", ru: "Kingdom Education — Чиланзар", en: "Kingdom Education — Chilanzar" },
+      address: {
+        uz: "Toshkent, Chilonzor tumani, Olmazor koʻchasi, 11A",
+        ru: "г. Ташкент, Чиланзарский р-н, ул. Алмазар, 11А",
+        en: "11A Olmazor street, Chilanzar district, Tashkent",
+      },
+      hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
+      phone: "+998 93 500 22 00",
+      mapUrl: "https://yandex.uz/maps/?text=Kingdom%20Education%2C%20Olmazor%2011A%2C%20Tashkent",
     },
   ],
 

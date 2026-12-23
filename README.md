@@ -1,4 +1,4 @@
-# Kingdom Educational Center — sayt (kedu.uz)
+# Kingdom Education (First Innovative School) — sayt (kedu.uz)
 
 Oddiy statik sayt: HTML, CSS va JavaScript. Build qadami yoʻq.
 
@@ -11,8 +11,15 @@ python3 -m http.server 8000
 
 ## Maʼlumotlarni tahrirlash
 
-`assets/js/config.js` — narxlar, statistika, kontaktlar, filiallar va ariza manzili.
-`TODO` belgisi bor barcha qiymatlarni saytni eʼlon qilishdan oldin almashtiring.
+Saytda haqiqiy maʼlumotlar turibdi. `assets/js/config.js` ikkala dizayn (`/` va `/v2/`) uchun umumiy:
+
+- **Telefonlar, Telegram kanali va boti, Instagram**: `contacts`. Boʻsh qiymat (masalan `email: ""`) koʻrsatilmaydi.
+- **Manzil, ish vaqti, xarita**: `branches`.
+- **Bitiruvchilar soni va ish kunlari**: `stats` (yoʻnalishlar soni `courses` dan hisoblanadi).
+
+Kontakt yoki manzil oʻzgarsa, `index.html` va `v2/index.html` dagi JSON-LD (`application/ld+json`) blokini ham yangilang.
+
+Brend: binafsha `#85167D`, toʻq sariq `#FF9900`; logotip — `assets/img/logo.svg` (toʻq fon uchun `logo-dark.svg`), `favicon.svg`, `v2/assets/img/logo.svg`.
 
 - **Narx**: `courses` ichidagi `prices` (soʻmda, boʻsh joysiz: `749000`).
 - **Filial**: `branches` ichidagi blokni nusxalab qoʻshing.

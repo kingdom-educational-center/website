@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48" role="img" aria-label="Kingdom Education">
+  <style>.w{fill:#fff}.s{fill:#ffb347}</style>
+  <rect width="48" height="48" rx="12" fill="#85167D"/>
+  <g transform="translate(2.4 2.4) scale(.9)"><path d="M24 6.68 44 18.23V29.77L24 41.32 4 29.77V18.23ZM14 12.45 44 29.77M4 18.23 34 35.55M34 12.45 14 24M34 24 14 35.55" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="w" x="58" y="28" font-family="Manrope, system-ui, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" textLength="138" lengthAdjust="spacingAndGlyphs">Kingdom</text>
+  <text class="s" x="59" y="43" font-family="Manrope, system-ui, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" textLength="136" lengthAdjust="spacing">EDUCATION</text>
+</svg>

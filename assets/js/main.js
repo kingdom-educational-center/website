@@ -39,13 +39,6 @@
     return node;
   }
 
-  function money(value) {
-    const separator = lang === "en" ? "," : "\u00a0";
-    const number = String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
-    const suffix = t("money.suffix");
-    return number + "\u00a0" + suffix;
-  }
-
   const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
   const external = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener", class: cls || "" }, text);
 
@@ -80,21 +73,12 @@
             el("span", { class: "course__icon", "aria-hidden": "true" }, course.icon),
             el("h4", {}, info.name),
             el("p", {}, info.desc),
+            el("p", { class: "course__formats" }, ["group", "mini", "individual"].map((f) => t("formats." + f)).join(" · ")),
             el("div", { class: "course__foot" },
-              el("p", { class: "course__price" },
-                el("strong", {}, t("courses.from").replace("{price}", money(course.prices.group))),
-                el("span", {}, t("courses.perMonth"))),
+              el("p", { class: "course__consult" }, t("courses.consult")),
               el("a", { href: "#apply", class: "course__link", "aria-label": t("courses.choose") + ": " + info.name,
                 onclick: () => { $("#fCourse").value = course.id; setError("course", null); } }, t("courses.choose") + " →")));
         })))));
-  }
-
-  function renderPrices() {
-    $("#priceRows").replaceChildren(...config.courses.map((course) =>
-      el("tr", {},
-        el("th", { scope: "row" }, t("courseItems")[course.id].name),
-        ...["group", "mini", "individual"].map((format) =>
-          el("td", { "data-label": t("formats." + format) }, money(course.prices[format]))))));
   }
 
   function renderCourseOptions() {
@@ -163,7 +147,6 @@
     renderStats();
     renderWhy();
     renderCourses();
-    renderPrices();
     renderCourseOptions();
     renderContacts();
     renderFaq();

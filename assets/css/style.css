@@ -55,7 +55,6 @@ a { color: var(--accent-text); }
 
 .container { width: min(1120px, 100% - 32px); margin-inline: auto; }
 .container--narrow { width: min(780px, 100% - 32px); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--surface); padding: .6rem 1rem; border-radius: 8px; }
 .skip-link:focus { top: 8px; }
 .noscript { padding-block: 1rem; font-weight: 700; }
@@ -150,35 +149,9 @@ a { color: var(--accent-text); }
 .course { display: flex; flex-direction: column; }
 .course__icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 1rem; border-radius: 14px; background: var(--plum); color: #fff; font-weight: 800; font-size: 1.15rem; }
 .course__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .5rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
-.course__price { display: flex; flex-direction: column; margin: 0; }
-.course__price strong { color: var(--heading); font-size: 1.1rem; }
-.course__price span { font-size: .8rem; }
+.course__formats { font-size: .82rem; font-weight: 700; }
+.course__consult { flex: 1 1 10rem; margin: 0; font-size: .85rem; }
 .course__link { font-weight: 700; text-decoration: none; padding: .35rem 0; }
-
-/* prices: cards on narrow screens, table from 720px */
-.prices { width: 100%; border-collapse: collapse; }
-.prices, .prices tbody, .prices tr, .prices th, .prices td { display: block; }
-.prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.prices tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: .9rem; box-shadow: var(--shadow); }
-.prices th[scope="row"] { text-align: left; font: 700 1.15rem var(--display); color: var(--heading); margin-bottom: .4rem; }
-.prices td { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; padding: .35rem 0; border-top: 1px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums; }
-.prices td::before { content: attr(data-label); color: var(--muted); font-weight: 500; }
-.note { margin-top: 1.2rem; text-align: center; color: var(--muted); font-size: .9rem; }
-
-@media (min-width: 720px) {
-  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .prices { display: table; }
-  .prices thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .prices tbody { display: table-row-group; }
-  .prices tr { display: table-row; background: none; border: 0; box-shadow: none; }
-  .prices th, .prices td, .prices th[scope="row"] { display: table-cell; padding: .9rem 1.2rem; margin: 0; text-align: right; }
-  .prices th:first-child, .prices th[scope="row"] { text-align: left; }
-  .prices thead th { background: var(--plum); color: #fff; font-size: .9rem; }
-  .prices td { border-top: 1px solid var(--line); white-space: nowrap; }
-  .prices td::before { content: none; }
-  .prices th[scope="row"] { border-top: 1px solid var(--line); font-size: 1.02rem; }
-  .prices tbody tr:nth-child(even) { background: rgba(255, 153, 0, .07); }
-}
 
 /* application form */
 .section--navy { background: linear-gradient(160deg, #5c0f57, var(--plum-deep)); color: #f0e6ef; }

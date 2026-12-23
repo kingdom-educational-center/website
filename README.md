@@ -21,7 +21,6 @@ Kontakt yoki manzil oʻzgarsa, `index.html` va `v2/index.html` dagi JSON-LD (`ap
 
 Brend: binafsha `#85167D`, toʻq sariq `#FF9900`; logotip — `assets/img/logo.svg` (toʻq fon uchun `logo-dark.svg`), `favicon.svg`, `v2/assets/img/logo.svg`.
 
-- **Narx**: `courses` ichidagi `prices` (soʻmda, boʻsh joysiz: `749000`).
 - **Filial**: `branches` ichidagi blokni nusxalab qoʻshing.
 - **Yangi kurs**: `config.js` ga `id` bilan qoʻshing va `assets/js/i18n.js` da uch tilda ham `courseItems` ga nom va tavsif yozing.
 - **Matnlar va FAQ**: `assets/js/i18n.js`.

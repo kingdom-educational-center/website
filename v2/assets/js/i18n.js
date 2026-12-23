@@ -7,7 +7,7 @@ window.KINGDOM_I18N = {
       ogLocale: "uz_UZ",
     },
     a11y: { skip: "Asosiy qismga oʻtish", mainNav: "Asosiy menyu", footerNav: "Pastki menyu", language: "Sayt tili", menu: "Menyu", telegram: "Telegram orqali yozish" },
-    nav: { why: "Nega Kingdom", courses: "Kurslar", prices: "Narxlar", contacts: "Aloqa", faq: "Savol-javob", apply: "Ariza qoldirish" },
+    nav: { why: "Nega Kingdom", courses: "Kurslar", contacts: "Aloqa", faq: "Savol-javob", apply: "Ariza qoldirish" },
     hero: {
       eyebrow: "Birinchi innovatsion maktab",
       title: "Kelajagingiz bilimdan boshlanadi",
@@ -28,7 +28,7 @@ window.KINGDOM_I18N = {
         { title: "Qulay jadval", text: "Oʻqish yoki ishingizga mos vaqtni administrator bilan birga tanlaysiz." },
       ],
     },
-    courses: { title: "Kurslarimiz", sub: "12 yoʻnalish — maqsadingizga mosini tanlang.", from: "{price} dan", perMonth: "oyiga", choose: "Yozilish" },
+    courses: { title: "Kurslarimiz", sub: "12 yoʻnalish — maqsadingizga mosini tanlang.", consult: "Narx va jadval — maslahatda", choose: "Yozilish" },
     categories: { languages: "Tillar", exact: "Aniq fanlar", kids: "Bolalar uchun" },
     courseItems: {
       "general-english": { name: "General English", desc: "Gapirish, tinglash, oʻqish va yozishni boshlangʻich darajadan bosqichma-bosqich rivojlantiramiz." },
@@ -45,8 +45,6 @@ window.KINGDOM_I18N = {
       "chess": { name: "Shaxmat", desc: "Strategik fikrlash, sabr va diqqatni oʻstiruvchi mashgʻulotlar." },
     },
     formats: { group: "Guruh", mini: "Mini-guruh", individual: "Individual" },
-    money: { suffix: "soʻm" },
-    prices: { title: "Narxlar", sub: "Oylik toʻlov, uchta formatda.", course: "Kurs", note: "Narxlar bir oy uchun koʻrsatilgan. Jadval va guruhlar boʻyicha administratorga murojaat qiling." },
     form: {
       title: "Bepul sinov darsiga yoziling",
       sub: "Maʼlumotlaringizni qoldiring — mos kurs va vaqtni birga tanlaymiz.",
@@ -67,7 +65,7 @@ window.KINGDOM_I18N = {
         { q: "Bolalar necha yoshdan qatnashishi mumkin?", a: "Maktabgacha yoshdagi bolalar uchun Pochemuchka dasturi bor. Boshqa bolalar kurslariga guruh yosh va darajaga qarab tanlanadi — aniq yosh chegarasini administratordan soʻrang." },
         { q: "Sinov darsi bepulmi?", a: "Ha, sinov darsi bepul. Ariza qoldiring, biz qulay vaqtni kelishib olamiz." },
         { q: "Guruhda nechta oʻquvchi boʻladi?", a: "Guruhlarimiz kichik. Shaxsiyroq yondashuv kerak boʻlsa, mini-guruh yoki individual formatni tanlashingiz mumkin." },
-        { q: "Toʻlov qanday amalga oshiriladi?", a: "Toʻlov oylik. Narx kurs va formatga bogʻliq — barchasi narxlar jadvalida koʻrsatilgan." },
+        { q: "Toʻlov qanday amalga oshiriladi?", a: "Toʻlov oylik. Narx va jadval — maslahatda: ariza qoldiring yoki administratorga qoʻngʻiroq qiling." },
         { q: "Darslar qachon va qanchalik tez-tez boʻladi?", a: "Jadval kurs va guruhga bogʻliq. Sizga qulay kun va soatlarni administrator bilan kelishib olasiz." },
         { q: "IELTSga tayyorlaysizlarmi, sertifikat beriladimi?", a: "Ha, IELTS tayyorlov kursimiz bor. Rasmiy IELTS sertifikati vakolatli imtihon markazida topshirilgan imtihon natijasiga koʻra beriladi." },
       ],
@@ -82,7 +80,7 @@ window.KINGDOM_I18N = {
       ogLocale: "ru_RU",
     },
     a11y: { skip: "Перейти к содержимому", mainNav: "Главное меню", footerNav: "Меню в подвале", language: "Язык сайта", menu: "Меню", telegram: "Написать в Telegram" },
-    nav: { why: "Почему мы", courses: "Курсы", prices: "Цены", contacts: "Контакты", faq: "Вопросы", apply: "Оставить заявку" },
+    nav: { why: "Почему мы", courses: "Курсы", contacts: "Контакты", faq: "Вопросы", apply: "Оставить заявку" },
     hero: {
       eyebrow: "Первая инновационная школа",
       title: "Будущее начинается со знаний",
@@ -103,7 +101,7 @@ window.KINGDOM_I18N = {
         { title: "Удобное расписание", text: "Подберём время под вашу учёбу или работу вместе с администратором." },
       ],
     },
-    courses: { title: "Наши курсы", sub: "12 направлений — выберите то, что подходит вашей цели.", from: "от {price}", perMonth: "в месяц", choose: "Записаться" },
+    courses: { title: "Наши курсы", sub: "12 направлений — выберите то, что подходит вашей цели.", consult: "Стоимость и расписание — на консультации", choose: "Записаться" },
     categories: { languages: "Языки", exact: "Точные науки", kids: "Для детей" },
     courseItems: {
       "general-english": { name: "Общий английский", desc: "Шаг за шагом развиваем речь, аудирование, чтение и письмо с любого начального уровня." },
@@ -120,8 +118,6 @@ window.KINGDOM_I18N = {
       "chess": { name: "Шахматы", desc: "Занятия, развивающие стратегическое мышление, терпение и внимание." },
     },
     formats: { group: "Группа", mini: "Мини-группа", individual: "Индивидуально" },
-    money: { suffix: "сум" },
-    prices: { title: "Цены", sub: "Ежемесячная оплата, три формата обучения.", course: "Курс", note: "Цены указаны за один месяц. О расписании и наборе в группы узнайте у администратора." },
     form: {
       title: "Запишитесь на бесплатный пробный урок",
       sub: "Оставьте данные — вместе подберём подходящий курс и время.",
@@ -142,7 +138,7 @@ window.KINGDOM_I18N = {
         { q: "С какого возраста принимаете детей?", a: "Для дошкольников есть программа «Почемучка». На остальные детские курсы группы подбираются по возрасту и уровню — точные возрастные границы уточните у администратора." },
         { q: "Пробный урок бесплатный?", a: "Да, пробный урок бесплатный. Оставьте заявку, и мы согласуем удобное время." },
         { q: "Сколько учеников в группе?", a: "Группы у нас небольшие. Если нужно больше личного внимания, выберите мини-группу или индивидуальный формат." },
-        { q: "Как проходит оплата?", a: "Оплата ежемесячная. Стоимость зависит от курса и формата — все цены есть в таблице." },
+        { q: "Как проходит оплата?", a: "Оплата ежемесячная. Стоимость и расписание — на консультации: оставьте заявку или позвоните администратору." },
         { q: "Когда и как часто проходят занятия?", a: "Расписание зависит от курса и группы. Удобные дни и часы вы согласуете с администратором." },
         { q: "Готовите к IELTS? Выдаётся ли сертификат?", a: "Да, у нас есть курс подготовки к IELTS. Официальный сертификат IELTS выдаётся по результатам экзамена, сданного в авторизованном центре." },
       ],
@@ -157,7 +153,7 @@ window.KINGDOM_I18N = {
       ogLocale: "en_US",
     },
     a11y: { skip: "Skip to content", mainNav: "Main menu", footerNav: "Footer menu", language: "Site language", menu: "Menu", telegram: "Message us on Telegram" },
-    nav: { why: "Why Kingdom", courses: "Courses", prices: "Prices", contacts: "Contacts", faq: "FAQ", apply: "Apply now" },
+    nav: { why: "Why Kingdom", courses: "Courses", contacts: "Contacts", faq: "FAQ", apply: "Apply now" },
     hero: {
       eyebrow: "First Innovative School",
       title: "Your future starts with knowledge",
@@ -178,7 +174,7 @@ window.KINGDOM_I18N = {
         { title: "Convenient schedule", text: "We help you find a time that fits around school or work." },
       ],
     },
-    courses: { title: "Our courses", sub: "12 subjects — choose the one that matches your goal.", from: "from {price}", perMonth: "per month", choose: "Apply" },
+    courses: { title: "Our courses", sub: "12 subjects — choose the one that matches your goal.", consult: "Price and schedule — at consultation", choose: "Apply" },
     categories: { languages: "Languages", exact: "Exact sciences", kids: "For children" },
     courseItems: {
       "general-english": { name: "General English", desc: "Build speaking, listening, reading and writing step by step, starting from your current level." },
@@ -195,8 +191,6 @@ window.KINGDOM_I18N = {
       "chess": { name: "Chess", desc: "Classes that develop strategic thinking, patience and focus." },
     },
     formats: { group: "Group", mini: "Mini-group", individual: "Individual" },
-    money: { suffix: "UZS" },
-    prices: { title: "Prices", sub: "Monthly fees for three study formats.", course: "Course", note: "Prices are per month. Ask our administrator about schedules and group availability." },
     form: {
       title: "Book a free trial lesson",
       sub: "Leave your details and we will find the right course and time together.",
@@ -217,7 +211,7 @@ window.KINGDOM_I18N = {
         { q: "From what age can children join?", a: "Preschoolers can join the Pochemuchka programme. Groups for other children's courses are formed by age and level — ask our administrator for the exact age limits." },
         { q: "Is the trial lesson free?", a: "Yes, the trial lesson is free. Send an application and we will agree on a convenient time." },
         { q: "How big are the groups?", a: "Our groups are small. If you want more personal attention, choose a mini-group or one-to-one lessons." },
-        { q: "How does payment work?", a: "Fees are paid monthly. The price depends on the course and format — see the price table." },
+        { q: "How does payment work?", a: "Fees are paid monthly. Price and schedule — at consultation: send an application or call our administrator." },
         { q: "When and how often are lessons held?", a: "The timetable depends on the course and group. You agree on suitable days and times with our administrator." },
         { q: "Do you prepare for IELTS? Is there a certificate?", a: "Yes, we offer IELTS preparation. The official IELTS certificate is issued based on an exam taken at an authorised test centre." },
       ],
@@ -233,10 +227,14 @@ window.KINGDOM_I18N = {
     uz: {
       hero: { eyebrow: "Birinchi innovatsion maktab", titleStart: "Kelajagingizni", titleAccent: "bilim", titleEnd: "bilan quring",
         text: "Tillar, matematika va bolalar uchun mashgʻulotlar. Guruh, mini-guruh yoki individual — oʻzingizga mosini tanlang.",
-        ctaTrial: "Bepul sinov darsi", ctaCourses: "Kurs va narxlar", pick: "Nimani oʻrganamiz? Fanni tanlang:" },
-      why: { badge: "3 xil format", from: "{price} dan / oy" },
-      courses: { title: "Kursingizni toping", sub: "Yoʻnalish va formatni tanlang — narx har bir kursda darhol yangilanadi.",
-        all: "Hammasi", filter: "Yoʻnalish boʻyicha saralash", formatLabel: "Dars formati", allPrices: "Barcha narxlar jadvali" },
+        ctaTrial: "Bepul sinov darsi", pick: "Nimani oʻrganamiz? Fanni tanlang:" },
+      why: { badge: "3 xil format", formats: {
+        group: "Kichik guruhda birga oʻrganish va jonli muloqot.",
+        mini: "Kamroq oʻquvchi — har biriga koʻproq eʼtibor.",
+        individual: "Ustoz bilan yakkama-yakka, shaxsiy dastur asosida.",
+      } },
+      courses: { title: "Kursingizni toping", sub: "Yoʻnalishni tanlang va kursga yoziling.",
+        all: "Hammasi", filter: "Yoʻnalish boʻyicha saralash" },
       how: { title: "Qanday boshlanadi?", sub: "Uch qadam — va siz darsdasiz.", items: [
         { title: "Ariza qoldirasiz", text: "Ism, telefon va kursni yozasiz — bir daqiqa yetadi." },
         { title: "Administrator qoʻngʻiroq qiladi", text: "Darajangiz, maqsadingiz va qulay vaqtni aniqlaymiz." },
@@ -248,10 +246,14 @@ window.KINGDOM_I18N = {
     ru: {
       hero: { eyebrow: "Первая инновационная школа", titleStart: "Стройте своё", titleAccent: "будущее", titleEnd: "на знаниях",
         text: "Языки, математика и занятия для детей. Группа, мини-группа или индивидуально — выбирайте, что удобно вам.",
-        ctaTrial: "Бесплатный пробный урок", ctaCourses: "Курсы и цены", pick: "Что будем изучать? Выберите предмет:" },
-      why: { badge: "3 формата", from: "от {price} / мес." },
-      courses: { title: "Найдите свой курс", sub: "Выберите направление и формат — цена в каждой карточке обновится сразу.",
-        all: "Все", filter: "Фильтр по направлению", formatLabel: "Формат занятий", allPrices: "Таблица всех цен" },
+        ctaTrial: "Бесплатный пробный урок", pick: "Что будем изучать? Выберите предмет:" },
+      why: { badge: "3 формата", formats: {
+        group: "Учёба вместе в небольшой группе и живое общение.",
+        mini: "Меньше учеников — больше внимания каждому.",
+        individual: "Один на один с преподавателем по личной программе.",
+      } },
+      courses: { title: "Найдите свой курс", sub: "Выберите направление и запишитесь на курс.",
+        all: "Все", filter: "Фильтр по направлению" },
       how: { title: "Как начать?", sub: "Три шага — и вы на уроке.", items: [
         { title: "Оставляете заявку", text: "Имя, телефон и курс — это займёт минуту." },
         { title: "Администратор звонит вам", text: "Уточним уровень, цель и удобное время." },
@@ -263,10 +265,14 @@ window.KINGDOM_I18N = {
     en: {
       hero: { eyebrow: "First Innovative School", titleStart: "Build your", titleAccent: "future", titleEnd: "on knowledge",
         text: "Languages, mathematics and classes for children. Group, mini-group or one-to-one — pick what suits you.",
-        ctaTrial: "Free trial lesson", ctaCourses: "Courses and prices", pick: "What shall we learn? Pick a subject:" },
-      why: { badge: "3 study formats", from: "from {price} / month" },
-      courses: { title: "Find your course", sub: "Choose a subject area and a format — every card updates its price instantly.",
-        all: "All", filter: "Filter by subject area", formatLabel: "Lesson format", allPrices: "Full price table" },
+        ctaTrial: "Free trial lesson", pick: "What shall we learn? Pick a subject:" },
+      why: { badge: "3 study formats", formats: {
+        group: "Learning together in a small group, with lots of conversation.",
+        mini: "Fewer students, more attention for each.",
+        individual: "One-to-one with a teacher, following a personal programme.",
+      } },
+      courses: { title: "Find your course", sub: "Choose a subject area and apply for a course.",
+        all: "All", filter: "Filter by subject area" },
       how: { title: "How do I start?", sub: "Three steps and you are in class.", items: [
         { title: "Send an application", text: "Name, phone and course — it takes a minute." },
         { title: "Our administrator calls you", text: "We confirm your level, goal and a convenient time." },

@@ -39,13 +39,6 @@
     return node;
   }
 
-  function money(value) {
-    const separator = lang === "en" ? "," : "\u00a0";
-    const number = String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
-    const suffix = t("money.suffix");
-    return number + "\u00a0" + suffix;
-  }
-
   const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
   const external = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener", class: cls || "" }, text);
 
@@ -60,7 +53,6 @@
   const icon = (id, fallback) => el("span", { class: "emoji", "aria-hidden": "true" }, EMOJI[id] || fallback);
 
   let category = "all";
-  let format = "group";
   let selected = null; // course id picked from the hero chips
 
   function renderStats() {
@@ -91,10 +83,9 @@
       if (i === 0) {
         card.append(el("div", { class: "tile__extra" },
           el("p", { class: "tile__badge" }, t("why.badge")),
-          el("ul", {}, ...FORMATS.map((f) => {
-            const min = Math.min(...config.courses.map((c) => c.prices[f]));
-            return el("li", {}, el("span", {}, t("formats." + f)), el("strong", {}, t("why.from").replace("{price}", money(min))));
-          }))));
+          el("ul", {}, ...FORMATS.map((f) =>
+            el("li", {}, el("strong", {}, t("formats." + f)), el("span", {}, t("why.formats." + f))))),
+          el("p", { class: "tile__consult" }, t("courses.consult"))));
       }
       return card;
     }));
@@ -116,11 +107,6 @@
         type: "button", class: "tab tab--" + id, "data-category": id, "aria-pressed": String(id === category),
         onclick: () => { category = id; selected = null; updateExplorer(); },
       }, id === "all" ? t("courses.all") : t("categories." + id))));
-    $("#formats").replaceChildren(...FORMATS.map((id) =>
-      el("button", {
-        type: "button", "data-format": id, "aria-pressed": String(id === format),
-        onclick: () => { format = id; updateExplorer(); },
-      }, t("formats." + id))));
   }
 
   function renderCourses() {
@@ -131,16 +117,17 @@
           el("span", { class: "course__tag" }, t("categories." + course.category))),
         el("h3", {}, info.name),
         el("p", { class: "course__desc" }, info.desc),
-        el("p", { class: "course__price" }, el("strong", {}), el("span", {}, t("courses.perMonth"))),
+        el("div", { class: "course__info" },
+          el("p", { class: "course__formats" }, FORMATS.map((f) => t("formats." + f)).join(" · ")),
+          el("p", {}, t("courses.consult"))),
         el("a", { href: "#apply", class: "btn btn--soft", "aria-label": t("courses.choose") + ": " + info.name,
-          onclick: () => { $("#fCourse").value = course.id; $("#fFormat").value = format; setError("course", null); } }, t("courses.choose")));
+          onclick: () => { $("#fCourse").value = course.id; setError("course", null); } }, t("courses.choose")));
     }));
   }
 
-  // updates pressed states, visibility and prices without rebuilding the cards
+  // updates pressed states and visibility without rebuilding the cards
   function updateExplorer() {
     $$("#tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.category === category)));
-    $$("#formats button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.format === format)));
     $$("#chips button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.course === selected)));
     let shown = 0;
     $$("#courseList .course").forEach((card) => {
@@ -148,9 +135,8 @@
       card.hidden = category !== "all" && course.category !== category;
       if (!card.hidden) shown++;
       card.classList.toggle("is-selected", course.id === selected);
-      $(".course__price strong", card).textContent = money(course.prices[format]);
     });
-    $("#explorerStatus").textContent = t("formats." + format) + " — " + shown;
+    $("#explorerStatus").textContent = (category === "all" ? t("courses.all") : t("categories." + category)) + " — " + shown;
   }
 
   function pickSubject(course) {
@@ -164,14 +150,6 @@
     const section = $("#courses");
     const fits = card.getBoundingClientRect().bottom - section.getBoundingClientRect().top < window.innerHeight;
     (fits ? section : card).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: fits ? "start" : "center" });
-  }
-
-  function renderPrices() {
-    $("#priceRows").replaceChildren(...config.courses.map((course) =>
-      el("tr", {},
-        el("th", { scope: "row" }, t("courseItems")[course.id].name),
-        ...FORMATS.map((f) =>
-          el("td", { "data-label": t("formats." + f) }, money(course.prices[f]))))));
   }
 
   function renderCourseOptions() {
@@ -245,7 +223,6 @@
     renderControls();
     renderCourses();
     updateExplorer();
-    renderPrices();
     renderCourseOptions();
     renderContacts();
     renderFaq();
@@ -479,12 +456,6 @@
     if (ok) form.reset();
     finish(ok ? "ok" : "error", data);
   });
-
-  /* ---------- "prices" links open the table ---------- */
-
-  const priceBox = $("#prices");
-  $$('a[href="#prices"]').forEach((a) => a.addEventListener("click", () => { priceBox.open = true; }));
-  if (location.hash === "#prices") priceBox.open = true;
 
   // hide the floating buttons over the hero and the form so they never cover chips or inputs
   if ("IntersectionObserver" in window) {

@@ -34,6 +34,18 @@ window.KINGDOM_CONFIG = {
       geo: { lat: 41.30813, lng: 69.2451 },
       mapUrl: "https://yandex.uz/maps/?pt=69.24510,41.30813&z=17&l=map",
     },
+    {
+      name: { uz: "Kingdom Kids", ru: "Kingdom Kids", en: "Kingdom Kids" },
+      address: {
+        uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 15A",
+        ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 15А",
+        en: "15A Furqat street, Chilanzar district, Tashkent",
+      },
+      landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi", ru: "Ориентир: метро «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station" },
+      hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
+      phone: "+998 93 500 22 00",
+      mapUrl: "https://yandex.uz/maps/?text=Kingdom%20Kids%2C%20Furqat%2015A%2C%20Tashkent",
+    },
   ],
 
   // Kurs kategoriyalari (nomlari i18n.js ichida).

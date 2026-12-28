@@ -226,6 +226,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .socials a { display: inline-block; font-weight: 600; font-size: .9375rem; white-space: nowrap; }
 .place p + p { margin-top: 4px; }
 .place .maplink { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 0; color: var(--gold); font-weight: 600; }
+.place + .place { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+.place .place__name { font-weight: 700; color: var(--gold); margin-bottom: 2px; }
 .form-card { grid-area: form; align-self: start; padding: 24px 16px; border-radius: 24px; background: var(--surface); color: var(--ink); }
 .field { margin-bottom: 16px; min-width: 0; }
 .field label { display: block; margin-bottom: 8px; font-size: .875rem; font-weight: 600; }

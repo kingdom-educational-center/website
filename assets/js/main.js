@@ -106,7 +106,6 @@
   // missing values are simply not rendered
   function renderContacts() {
     const c = config.contacts;
-    const branch = config.branches[0];
     const phones = [c.phone, c.phone2].filter(Boolean);
     const socials = [
       [t("contacts.bot"), c.telegramBot],
@@ -120,10 +119,12 @@
       el("p", { class: "phones" }, ...phones.map(phoneLink)),
       el("ul", { class: "socials" }, ...socials.map(([label, url]) =>
         el("li", {}, el("span", {}, label), external(url, handle(url))))),
-      el("div", { class: "place" },
+      ...config.branches.map((branch) => el("div", { class: "place" },
+        config.branches.length > 1 ? el("p", { class: "place__name" }, branch.name[lang]) : null,
         el("p", {}, branch.address[lang]),
-        el("p", {}, el("span", {}, branch.landmark[lang]), el("span", {}, branch.hours[lang])),
-        external(branch.mapUrl, t("contacts.map"), "maplink")),
+        el("p", {}, branch.landmark?.[lang] ? el("span", {}, branch.landmark[lang]) : null, el("span", {}, branch.hours[lang])),
+        config.branches.length > 1 && branch.phone ? el("p", {}, phoneLink(branch.phone)) : null,
+        external(branch.mapUrl, t("contacts.map"), "maplink"))),
       c.email ? el("p", {}, el("a", { href: "mailto:" + c.email }, c.email)) : null,
     ].filter(Boolean));
 

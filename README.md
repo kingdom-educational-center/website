@@ -27,7 +27,7 @@ assets/img/photos/      markazning haqiqiy rasmlari (har biri .jpg + .webp)
 `assets/js/config.js`:
 
 - **Telefonlar, Telegram kanali va boti, Instagram**: `contacts`. Boʻsh qiymat (masalan `email: ""`) koʻrsatilmaydi.
-- **Manzil, moʻljal, ish vaqti, xarita**: `branches` (hozircha saytda birinchi filial koʻrsatiladi).
+- **Manzil, moʻljal, ish vaqti, xarita**: `branches` (har bir filial alohida koʻrsatiladi; birinchisi JSON-LD uchun asosiy).
 - **Bitiruvchilar soni**: `graduates`.
 
 Kontakt yoki manzil oʻzgarsa, `index.html` dagi JSON-LD (`application/ld+json`) blokini ham yangilang.

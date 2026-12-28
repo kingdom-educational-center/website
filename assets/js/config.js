@@ -8,11 +8,7 @@ window.KINGDOM_CONFIG = {
   // DIQQAT: bu yerga hech qachon bot token yozmang — fayl hammaga ochiq.
   LEAD_ENDPOINT: null,
 
-  // Yoʻnalishlar va formatlar soni avtomatik hisoblanadi.
-  stats: {
-    graduates: "4000+",
-    days: { uz: "Du–Sha", ru: "Пн–Сб", en: "Mon–Sat" },
-  },
+  graduates: "4000+",
 
   contacts: {
     phone: "+998 93 500 22 00",
@@ -29,9 +25,10 @@ window.KINGDOM_CONFIG = {
       name: { uz: "Kingdom Education — Chilonzor", ru: "Kingdom Education — Чиланзар", en: "Kingdom Education — Chilanzar" },
       address: {
         uz: "Toshkent, Chilonzor tumani, Olmazor koʻchasi, 11A",
-        ru: "г. Ташкент, Чиланзарский р-н, ул. Алмазар, 11А",
+        ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Алмазар, 11А",
         en: "11A Olmazor street, Chilanzar district, Tashkent",
       },
+      landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi", ru: "Ориентир: метро «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station" },
       hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
       phone: "+998 93 500 22 00",
       mapUrl: "https://yandex.uz/maps/?text=Kingdom%20Education%2C%20Olmazor%2011A%2C%20Tashkent",
@@ -43,17 +40,17 @@ window.KINGDOM_CONFIG = {
 
   // Kurs nomi va tavsifi i18n.js ichida (id boʻyicha).
   courses: [
-    { id: "general-english",  category: "languages", icon: "Aa" },
-    { id: "ielts",            category: "languages", icon: "7+" },
-    { id: "russian",          category: "languages", icon: "Я" },
-    { id: "chinese",          category: "languages", icon: "中" },
-    { id: "german",           category: "languages", icon: "Ä" },
-    { id: "turkish",          category: "languages", icon: "Ş" },
-    { id: "math",             category: "exact",     icon: "∑" },
-    { id: "english-kids",     category: "kids",      icon: "ABC" },
-    { id: "math-kids",        category: "kids",      icon: "123" },
-    { id: "pochemuchka",      category: "kids",      icon: "?" },
-    { id: "prodlyonka",       category: "kids",      icon: "✎" },
-    { id: "chess",            category: "kids",      icon: "♞" },
+    { id: "general-english",  category: "languages", mono: "EN" },
+    { id: "ielts",            category: "languages", mono: "IELTS" },
+    { id: "russian",          category: "languages", mono: "РУ" },
+    { id: "chinese",          category: "languages", mono: "中" },
+    { id: "german",           category: "languages", mono: "DE" },
+    { id: "turkish",          category: "languages", mono: "TR" },
+    { id: "math",             category: "exact",     mono: "∑" },
+    { id: "english-kids",     category: "kids",      mono: "ABC" },
+    { id: "math-kids",        category: "kids",      mono: "123" },
+    { id: "pochemuchka",      category: "kids",      mono: "?" },
+    { id: "prodlyonka",       category: "kids",      mono: "A+" },
+    { id: "chess",            category: "kids",      mono: "♞\uFE0E" },
   ],
 };

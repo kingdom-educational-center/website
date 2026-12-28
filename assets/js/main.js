@@ -44,41 +44,51 @@
 
   /* ---------- rendering ---------- */
 
-  function renderStats() {
-    const stats = {
-      graduates: config.stats.graduates,
-      subjects: String(config.courses.length),
-      formats: "3",
-      days: config.stats.days[lang],
-    };
-    $("#stats").replaceChildren(...Object.entries(stats).map(([key, value]) =>
-      el("div", { class: "stat" }, el("dt", {}, t("stats." + key)), el("dd", {}, value))));
+  const ARROW = "M5 12h14M13 6l6 6-6 6";
+
+  function icon(path) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "ic");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const line = document.createElementNS(ns, "path");
+    line.setAttribute("d", path);
+    svg.append(line);
+    return svg;
   }
 
-  function renderWhy() {
-    $("#whyList").replaceChildren(...t("why.items").map((item, i) =>
-      el("li", { class: "card reveal" },
-        el("span", { class: "card__num", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")),
+  function renderTrust() {
+    $("#trustList").replaceChildren(...t("hero.trust").map((text) =>
+      el("li", {}, text.replace("{graduates}", config.graduates))));
+  }
+
+  function renderMethod() {
+    $("#methodList").replaceChildren(...t("method.items").map((item, i) =>
+      el("li", {},
+        el("span", { class: "method__num", "aria-hidden": "true" }, String(i + 1)),
         el("h3", {}, item.title),
         el("p", {}, item.text))));
   }
 
   function renderCourses() {
     $("#courseList").replaceChildren(...config.categories.map((category) =>
-      el("div", { class: "category" },
-        el("h3", { class: "category__title reveal" }, t("categories." + category)),
-        el("ul", { class: "grid grid--3" }, ...config.courses.filter((c) => c.category === category).map((course) => {
+      el("div", { class: "cgroup" },
+        el("h3", {}, t("categories." + category)),
+        el("ul", { class: "clist" }, ...config.courses.filter((c) => c.category === category).map((course) => {
           const info = t("courseItems")[course.id];
-          return el("li", { class: "card course reveal" },
-            el("span", { class: "course__icon", "aria-hidden": "true" }, course.icon),
-            el("h4", {}, info.name),
-            el("p", {}, info.desc),
-            el("p", { class: "course__formats" }, ["group", "mini", "individual"].map((f) => t("formats." + f)).join(" · ")),
-            el("div", { class: "course__foot" },
-              el("p", { class: "course__consult" }, t("courses.consult")),
-              el("a", { href: "#apply", class: "course__link", "aria-label": t("courses.choose") + ": " + info.name,
-                onclick: () => { $("#fCourse").value = course.id; setError("course", null); } }, t("courses.choose") + " →")));
+          const size = course.mono.length > 3 ? " mono--long" : /[∑♞?中]/.test(course.mono) ? " mono--symbol" : "";
+          return el("li", {},
+            el("a", { href: "#lead", class: "course", "data-course": course.id,
+              onclick: () => { $("#fCourse").value = course.id; setError("course", null); } },
+              el("span", { class: "mono" + size, "aria-hidden": "true" }, course.mono),
+              el("span", { class: "course__body" },
+                el("span", { class: "course__name" }, info.name),
+                el("span", { class: "course__desc" }, info.desc)),
+              icon(ARROW)));
         })))));
+    $("#formatList").replaceChildren(...["group", "mini", "individual"].map((f) =>
+      el("li", {}, el("h3", {}, t("formats." + f + ".name")), el("p", {}, t("formats." + f + ".text")))));
   }
 
   function renderCourseOptions() {
@@ -93,37 +103,45 @@
     select.value = current;
   }
 
+  // missing values are simply not rendered
   function renderContacts() {
     const c = config.contacts;
-    $("#branchList").replaceChildren(...config.branches.map((b) =>
-      el("article", { class: "card branch reveal" },
-        el("h3", {}, b.name[lang]),
-        el("dl", {},
-          el("dt", {}, t("contacts.address")), el("dd", {}, b.address[lang]),
-          el("dt", {}, t("contacts.hours")), el("dd", {}, b.hours[lang]),
-          el("dt", {}, t("contacts.phone")), el("dd", {}, el("a", { href: telHref(b.phone) }, b.phone))),
-        external(b.mapUrl, t("contacts.map"), "btn btn--ghost"))));
+    const branch = config.branches[0];
+    const phones = [c.phone, c.phone2].filter(Boolean);
+    const socials = [
+      [t("contacts.bot"), c.telegramBot],
+      [t("contacts.channel"), c.telegram],
+      ["Instagram", c.instagram],
+    ].filter(([, url]) => url);
+    const handle = (url) => "@" + url.split("/").filter(Boolean).pop();
+    const phoneLink = (value) => el("a", { href: telHref(value) }, value);
 
-    // missing values are simply not rendered
-    const row = (label, link) => el("li", {}, el("span", {}, label), link);
-    const phone = (value) => value && row(t("contacts.phone"), el("a", { href: telHref(value) }, value));
-    const social = (label, url) => url && row(label, external(url, "@" + url.split("/").filter(Boolean).pop()));
-    $$("[data-contacts]").forEach((list) => list.replaceChildren(...[
-      phone(c.phone),
-      phone(c.phone2),
-      social("Telegram", c.telegram),
-      social(t("contacts.bot"), c.telegramBot),
-      social("Instagram", c.instagram),
-      c.email && row(t("contacts.email"), el("a", { href: "mailto:" + c.email }, c.email)),
-    ].filter(Boolean)));
+    $("#contacts").replaceChildren(...[
+      el("p", { class: "phones" }, ...phones.map(phoneLink)),
+      el("ul", { class: "socials" }, ...socials.map(([label, url]) =>
+        el("li", {}, el("span", {}, label), external(url, handle(url))))),
+      el("div", { class: "place" },
+        el("p", {}, branch.address[lang]),
+        el("p", {}, el("span", {}, branch.landmark[lang]), el("span", {}, branch.hours[lang])),
+        external(branch.mapUrl, t("contacts.map"), "maplink")),
+      c.email ? el("p", {}, el("a", { href: "mailto:" + c.email }, c.email)) : null,
+    ].filter(Boolean));
 
-    $("#fab").href = c.telegramBot || c.telegram;
+    $("#footerContacts").replaceChildren(
+      ...phones.map((value) => el("li", {}, phoneLink(value))),
+      ...[["Telegram", c.telegram], ["Instagram", c.instagram]].filter(([, url]) => url)
+        .map(([label, url]) => el("li", {}, external(url, label))));
+
+    $("#lifeLinks").replaceChildren(...[["Telegram", c.telegram], ["Instagram", c.instagram]]
+      .filter(([, url]) => url).map(([label, url]) => external(url, label, "btn btn--ghost")));
+
+    $("#headerCall").href = telHref(c.phone);
   }
 
   function renderFaq() {
     const open = $$("#faqList details").map((d) => d.open);
     $("#faqList").replaceChildren(...t("faq.items").map((item, i) => {
-      const details = el("details", { class: "reveal" }, el("summary", {}, item.q), el("p", {}, item.a));
+      const details = el("details", {}, el("summary", {}, item.q), el("p", {}, item.a));
       details.open = Boolean(open[i]);
       return details;
     }));
@@ -142,10 +160,11 @@
   function render() {
     renderMeta();
     $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+    $$("[data-i18n-alt]").forEach((node) => { node.alt = t(node.dataset.i18nAlt); });
     $$("[data-i18n-label]").forEach((node) => node.setAttribute("aria-label", t(node.dataset.i18nLabel)));
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    renderStats();
-    renderWhy();
+    renderTrust();
+    renderMethod();
     renderCourses();
     renderCourseOptions();
     renderContacts();
@@ -153,7 +172,6 @@
     Object.keys(errors).forEach(showError);
     if (sending) $("#submitBtn").textContent = t("form.sending");
     renderResult();
-    observeReveals();
   }
 
   function setLang(next) {
@@ -168,30 +186,21 @@
     render();
   }
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- floating action (mobile) ---------- */
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const observer = !reduceMotion && "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }), { rootMargin: "0px 0px -40px 0px" })
-    : null;
-
-  let rendered = false;
-  function observeReveals() {
-    if (!observer) return;
-    $$(".reveal:not(.is-visible)").forEach((node) => {
-      // after a language switch, do not replay the animation
-      if (rendered && node.getBoundingClientRect().top < window.innerHeight) {
-        node.classList.add("is-visible");
-      } else {
-        node.classList.add("will-reveal");
-        observer.observe(node);
-      }
+  // shown only once the hero buttons are gone, and never on top of the form or footer
+  if ("IntersectionObserver" in window) {
+    const visible = new Map();
+    let pastHero = false;
+    const watched = [$("#heroActions"), $("#apply"), $(".footer")];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        visible.set(entry.target, entry.isIntersecting);
+        if (entry.target === watched[0]) pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      });
+      $("#fab").hidden = !pastHero || visible.get(watched[1]) || visible.get(watched[2]);
     });
-    rendered = true;
+    watched.forEach((node) => observer.observe(node));
   }
 
   /* ---------- mobile menu ---------- */
@@ -279,7 +288,7 @@
       t("form.name") + ": " + data.name,
       t("form.phone") + ": " + data.phone,
       t("form.course") + ": " + t("courseItems")[data.course].name,
-      t("form.format") + ": " + t("formats." + data.format),
+      t("form.format") + ": " + t("formats." + data.format + ".name"),
       data.comment ? t("form.comment") + ": " + data.comment : null,
     ].filter(Boolean).join("\n");
   }

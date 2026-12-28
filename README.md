@@ -11,18 +11,35 @@ python3 -m http.server 8000
 
 ## Maʼlumotlarni tahrirlash
 
-Saytda haqiqiy maʼlumotlar turibdi. `assets/js/config.js` ikkala dizayn (`/` va `/v2/`) uchun umumiy:
+Sayt bitta sahifadan iborat: sarlavha qismi, “Dars qanday oʻtadi” (4 qadam), kurslar va formatlar, “Kingdom hayoti” (rasmlar), sinov darsi formasi va aloqa, savol-javob.
+
+```
+index.html              sahifa tuzilishi va SEO / JSON-LD
+assets/css/style.css    dizayn (rang va shrift tokenlari fayl boshida; qorongʻi rejim bor)
+assets/js/config.js     kontaktlar, filial, kurslar, LEAD_ENDPOINT
+assets/js/i18n.js       barcha matnlar (uz / ru / en)
+assets/js/main.js       chizish, til almashtirish, forma
+assets/img/photos/      markazning haqiqiy rasmlari (har biri .jpg + .webp)
+```
+
+## Maʼlumotlarni tahrirlash
+
+`assets/js/config.js`:
 
 - **Telefonlar, Telegram kanali va boti, Instagram**: `contacts`. Boʻsh qiymat (masalan `email: ""`) koʻrsatilmaydi.
-- **Manzil, ish vaqti, xarita**: `branches`.
-- **Bitiruvchilar soni va ish kunlari**: `stats` (yoʻnalishlar soni `courses` dan hisoblanadi).
+- **Manzil, moʻljal, ish vaqti, xarita**: `branches` (hozircha saytda birinchi filial koʻrsatiladi).
+- **Bitiruvchilar soni**: `graduates`.
 
-Kontakt yoki manzil oʻzgarsa, `index.html` va `v2/index.html` dagi JSON-LD (`application/ld+json`) blokini ham yangilang.
+Kontakt yoki manzil oʻzgarsa, `index.html` dagi JSON-LD (`application/ld+json`) blokini ham yangilang.
 
-Brend: binafsha `#85167D`, toʻq sariq `#FF9900`; logotip — `assets/img/logo.svg` (toʻq fon uchun `logo-dark.svg`), `favicon.svg`, `v2/assets/img/logo.svg`.
+Saytda narxlar ataylab koʻrsatilmaydi.
+
+Brend: binafsha `#85167D`, oltin sariq `#FFC72C` (tugmalar), toʻq sariq `#FF9900` faqat logotip ichida. Shriftlar: Montserrat (sarlavhalar), Inter (matn). oʻ va gʻ uchun `ʻ` (U+02BB) belgisini ishlating.
+
+**Rasmlar**: `assets/img/photos/` ichiga `.jpg` va `.webp` (uzun tomoni 1200px gacha, EXIFsiz) qoʻying, `index.html` dagi `<picture>` blokini va `i18n.js` dagi `alt` matnini yangilang.
 
 - **Filial**: `branches` ichidagi blokni nusxalab qoʻshing.
-- **Yangi kurs**: `config.js` ga `id` bilan qoʻshing va `assets/js/i18n.js` da uch tilda ham `courseItems` ga nom va tavsif yozing.
+- **Yangi kurs**: `config.js` ga `id`, `category` va `mono` (katakchadagi qisqa belgi) bilan qoʻshing va `assets/js/i18n.js` da uch tilda ham `courseItems` ga nom va tavsif yozing.
 - **Matnlar va FAQ**: `assets/js/i18n.js`.
 
 ### Arizalar (`LEAD_ENDPOINT`)

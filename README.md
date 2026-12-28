@@ -19,16 +19,18 @@ assets/css/style.css    dizayn (rang va shrift tokenlari fayl boshida; qorongʻi
 assets/js/config.js     kontaktlar, filial, kurslar, LEAD_ENDPOINT
 assets/js/i18n.js       barcha matnlar (uz / ru / en)
 assets/js/main.js       chizish, til almashtirish, forma
-assets/img/photos/      markazning haqiqiy rasmlari (har biri .jpg + .webp)
+assets/img/og-card.png   ijtimoiy tarmoqlar uchun 1200×630 rasm
 ```
 
 ## Maʼlumotlarni tahrirlash
 
 `assets/js/config.js`:
 
-- **Telefonlar, Telegram kanali va boti, Instagram**: `contacts`. Boʻsh qiymat (masalan `email: ""`) koʻrsatilmaydi.
-- **Manzil, moʻljal, ish vaqti, xarita**: `branches` (har bir filial alohida koʻrsatiladi; birinchisi JSON-LD uchun asosiy).
-- **Bitiruvchilar soni**: `graduates`.
+- **Telefonlar**: `contacts`; **Telegram kanali va boti, Instagram**: `social`. Boʻsh qiymat (masalan `email: ""`) koʻrsatilmaydi.
+- **Manzil, moʻljal, ish vaqti, xarita**: `branches` (har bir filial alohida koʻrsatiladi).
+- **Bitiruvchilar soni, tashkil topgan yil**: `company`.
+- **Sayt manzili** (canonical, hreflang): `SITE_URL`; u `index.html`, `robots.txt` va `sitemap.xml` ichida ham yozilgan.
+- **Manbalar va holatlar**: `docs/`.
 
 Kontakt yoki manzil oʻzgarsa, `index.html` dagi JSON-LD (`application/ld+json`) blokini ham yangilang.
 
@@ -36,7 +38,7 @@ Saytda narxlar ataylab koʻrsatilmaydi.
 
 Brend: binafsha `#85167D`, oltin sariq `#FFC72C` (tugmalar), toʻq sariq `#FF9900` faqat logotip ichida. Shriftlar: Montserrat (sarlavhalar), Inter (matn). oʻ va gʻ uchun `ʻ` (U+02BB) belgisini ishlating.
 
-**Rasmlar**: `assets/img/photos/` ichiga `.jpg` va `.webp` (uzun tomoni 1200px gacha, EXIFsiz) qoʻying, `index.html` dagi `<picture>` blokini va `i18n.js` dagi `alt` matnini yangilang.
+**Rasmlar**: “Kingdom hayoti” uchun fayllarni `assets/img/gallery/` ga qoʻying va `config.js` dagi `gallery` roʻyxatiga `src`, `width`, `height`, `alt` (uz / ru / en) bilan yozing. Roʻyxat boʻsh boʻlsa, rasm toʻri koʻrsatilmaydi.
 
 - **Filial**: `branches` ichidagi blokni nusxalab qoʻshing.
 - **Yangi kurs**: `config.js` ga `id`, `category` va `mono` (katakchadagi qisqa belgi) bilan qoʻshing va `assets/js/i18n.js` da uch tilda ham `courseItems` ga nom va tavsif yozing.

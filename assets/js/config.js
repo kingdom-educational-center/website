@@ -11,8 +11,8 @@ window.KINGDOM_CONFIG = {
   graduates: "4000+",
 
   contacts: {
-    phone: "+998 93 500 22 00",
-    phone2: "+998 95 195 22 00",
+    phone: "+998 78 113 70 09",
+    phone2: "+998 93 500 22 00",
     telegram: "https://t.me/kingdomedu",               // kanal
     telegramBot: "https://t.me/kingdomedu_supportbot", // arizalar va savollar
     instagram: "https://instagram.com/kingdom_edu",
@@ -22,16 +22,17 @@ window.KINGDOM_CONFIG = {
   // Filiallar. Yangi filial qoʻshish uchun blokni nusxalang.
   branches: [
     {
-      name: { uz: "Kingdom Education — Chilonzor", ru: "Kingdom Education — Чиланзар", en: "Kingdom Education — Chilanzar" },
+      name: { uz: "Kingdom Education — Xalqlar doʻstligi", ru: "Kingdom Education — Халклар дустлиги", en: "Kingdom Education — Xalqlar Doʻstligi" },
       address: {
-        uz: "Toshkent, Chilonzor tumani, Olmazor koʻchasi, 11A",
-        ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Алмазар, 11А",
-        en: "11A Olmazor street, Chilanzar district, Tashkent",
+        uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A-uy, 2-qavat",
+        ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 11А, 2-й этаж",
+        en: "11A Furqat street, 2nd floor, Chilanzar district, Tashkent",
       },
-      landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi", ru: "Ориентир: метро «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station" },
+      landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi va saroyi", ru: "Ориентир: метро и дворец «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station and palace" },
       hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
-      phone: "+998 93 500 22 00",
-      mapUrl: "https://yandex.uz/maps/?text=Kingdom%20Education%2C%20Olmazor%2011A%2C%20Tashkent",
+      phone: "+998 78 113 70 09",
+      geo: { lat: 41.30813, lng: 69.2451 },
+      mapUrl: "https://yandex.uz/maps/?pt=69.24510,41.30813&z=17&l=map",
     },
   ],
 

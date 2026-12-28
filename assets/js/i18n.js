@@ -121,7 +121,7 @@ window.KINGDOM_I18N = {
         },
         {
           q: "Markaz qayerda joylashgan?",
-          a: "Chilonzor tumani, Olmazor koʻchasi, 11A. Moʻljal — “Xalqlar doʻstligi” metrosi.",
+          a: "Chilonzor tumani, Furqat koʻchasi, 11A-uy, 2-qavat. Moʻljal — “Xalqlar doʻstligi” metrosi va saroyi.",
         },
       ],
     },
@@ -262,7 +262,7 @@ window.KINGDOM_I18N = {
           q: "В какие дни проходят занятия?",
           a: "Центр работает с понедельника по субботу, 09:00–21:00. Дни и часы занятий согласуете с администратором.",
         },
-        { q: "Где находится центр?", a: "Чиланзарский район, ул. Алмазар, 11А. Ориентир — метро «Халклар дустлиги»." },
+        { q: "Где находится центр?", a: "Чиланзарский район, ул. Фуркат, 11А, 2-й этаж. Ориентир — метро и дворец «Халклар дустлиги»." },
       ],
     },
     courseItems: {
@@ -404,7 +404,7 @@ window.KINGDOM_I18N = {
         },
         {
           q: "Where is the centre?",
-          a: "11A Olmazor street, Chilanzar district. Landmark: Xalqlar Doʻstligi metro station.",
+          a: "11A Furqat street, 2nd floor, Chilanzar district. Landmark: Xalqlar Doʻstligi metro station and palace.",
         },
       ],
     },

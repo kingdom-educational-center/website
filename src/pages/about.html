@@ -1,0 +1,77 @@
+    <section class="page-hero">
+      <div class="container">
+        <p class="label" data-i18n="about.label"></p>
+        <h1 class="display" data-i18n="about.title"></h1>
+        <p class="lead" data-i18n="about.lead"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="prose">
+          <p data-i18n="about.text"></p>
+          <p class="quote" data-i18n="about.slogan"></p>
+        </div>
+        <div>
+          <h2 class="h3" data-i18n="about.numbersTitle"></h2>
+          <dl class="facts facts--stack" id="factList"></dl>
+          <p class="note" data-i18n="common.source"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="container split">
+        <h2 data-i18n="about.whoTitle"></h2>
+        <ul class="ticks">
+          <li>{{check}}<span data-i18n="about.who.0"></span></li>
+          <li>{{check}}<span data-i18n="about.who.1"></span></li>
+          <li>{{check}}<span data-i18n="about.who.2"></span></li>
+          <li>{{check}}<span data-i18n="about.who.3"></span></li>
+          <li>{{check}}<span data-i18n="about.who.4"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="head">
+          <h2 data-i18n="about.directionsTitle"></h2>
+        </header>
+        <ol class="index" id="directionList"></ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="head">
+          <h2 data-i18n="courses.formatsTitle"></h2>
+        </header>
+        {{formats}}
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container split">
+        <h2 class="display display--md"><span data-i18n="about.academyTitle"></span></h2>
+        <div>
+          <p class="lead" data-i18n="about.academyText"></p>
+          <div class="actions"><a class="btn btn--accent" href="../academy/"><span data-i18n="home.academyCta"></span>{{arrow}}</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <figure class="banner">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/brand/hero-banner-640.webp 640w, ../assets/img/brand/hero-banner-1000.webp 1000w, ../assets/img/brand/hero-banner-1600.webp 1600w, ../assets/img/brand/hero-banner-2400.webp 2400w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1263px) calc(100vw - 64px), 1200px">
+            <img src="../assets/img/brand/hero-banner-1600.jpg" width="3264" height="1440" loading="lazy" data-i18n-alt="home.bannerAlt">
+          </picture>
+        </figure>
+        <div class="cta-line">
+          <p class="h3" data-i18n="start.title"></p>
+          <a class="btn btn--accent" href="../admissions/#apply"><span data-i18n="home.cta"></span>{{arrow}}</a>
+        </div>
+      </div>
+    </section>

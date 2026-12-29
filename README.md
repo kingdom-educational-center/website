@@ -1,82 +1,53 @@
-# Kingdom Education (First Innovative School) — sayt (kedu.uz)
+# Kingdom Education (First Innovative School) — sayt
 
-Oddiy statik sayt: HTML, CSS va JavaScript. Build qadami yoʻq.
+Statik koʻp sahifali sayt: HTML, CSS, JavaScript. Tashqi bogʻliqlik yoʻq.
 
 ## Lokal ishga tushirish
 
 ```bash
 python3 -m http.server 8000
-# brauzerda: http://localhost:8000   (til: ?lang=ru yoki ?lang=en)
+# http://localhost:8000   (til: ?lang=ru yoki ?lang=en)
 ```
 
-## Maʼlumotlarni tahrirlash
+## Sahifalar
 
-Sayt bitta sahifadan iborat: sarlavha qismi, “Dars qanday oʻtadi” (4 qadam), kurslar va formatlar, “Kingdom hayoti” (rasmlar), sinov darsi formasi va aloqa, savol-javob.
+| Manzil | Sahifa | Menyuda |
+|---|---|---|
+| `/` | Bosh sahifa | logo |
+| `/about/` | Biz haqimizda | ha |
+| `/courses/` | Kurslar (`?tab=languages|exams|exact|kids|it`) | ha |
+| `/academy/` | Kingdom Academy — IT va robototexnika | ha |
+| `/corporate/` | Kompaniyalar uchun | ha |
+| `/branches/` | Filiallar | ha |
+| `/admissions/` | Qabul va sinov darsi | ha |
+| `/contacts/` | Aloqa | ha |
+| `/teachers/`, `/results/`, `/news/` | maʼlumot kiritilgunicha `noindex`, menyuda va sitemap'da yoʻq | yoʻq |
+
+## Tuzilma
 
 ```
-index.html              sahifa tuzilishi va SEO / JSON-LD
-assets/css/style.css    dizayn (rang va shrift tokenlari fayl boshida; qorongʻi rejim bor)
-assets/js/config.js     kontaktlar, filial, kurslar, LEAD_ENDPOINT
+src/pages/<id>.html     sahifa tanasi (shablon)
+tools/build.mjs         sahifalarni yigʻadi: header, footer, forma, SEO, JSON-LD, sitemap.xml
+assets/js/config.js     kontaktlar, filiallar, kurslar, Academy, LEAD_ENDPOINT (yagona maʼlumot manbai)
 assets/js/i18n.js       barcha matnlar (uz / ru / en)
-assets/js/main.js       chizish, til almashtirish, forma
-assets/img/og-card.png   ijtimoiy tarmoqlar uchun 1200×630 rasm
+assets/js/main.js       roʻyxatlar, til almashtirish, forma
+assets/css/style.css    dizayn
+docs/                   manbalar, tasdiqlanmagan maʼlumotlar, QA hisobotlari
 ```
 
-## Maʼlumotlarni tahrirlash
-
-`assets/js/config.js`:
-
-- **Telefonlar**: `contacts`; **Telegram kanali va boti, Instagram**: `social`. Boʻsh qiymat (masalan `email: ""`) koʻrsatilmaydi.
-- **Manzil, moʻljal, ish vaqti, xarita**: `branches` (har bir filial alohida koʻrsatiladi).
-- **Bitiruvchilar soni, tashkil topgan yil**: `company`.
-- **Sayt manzili** (canonical, hreflang): `SITE_URL`; u `index.html`, `robots.txt` va `sitemap.xml` ichida ham yozilgan.
-- **Manbalar va holatlar**: `docs/`.
-
-Kontakt yoki manzil oʻzgarsa, `index.html` dagi JSON-LD (`application/ld+json`) blokini ham yangilang.
-
-Saytda narxlar ataylab koʻrsatilmaydi.
-
-Brend: binafsha `#85167D`, oltin sariq `#FFC72C` (tugmalar), toʻq sariq `#FF9900` faqat logotip ichida. Shriftlar: Montserrat (sarlavhalar), Inter (matn). oʻ va gʻ uchun `ʻ` (U+02BB) belgisini ishlating.
-
-**Rasmlar**: “Kingdom hayoti” uchun fayllarni `assets/img/gallery/` ga qoʻying va `config.js` dagi `gallery` roʻyxatiga `src`, `width`, `height`, `alt` (uz / ru / en) bilan yozing. Roʻyxat boʻsh boʻlsa, rasm toʻri koʻrsatilmaydi.
-
-- **Filial**: `branches` ichidagi blokni nusxalab qoʻshing.
-- **Yangi kurs**: `config.js` ga `id`, `category` va `mono` (katakchadagi qisqa belgi) bilan qoʻshing va `assets/js/i18n.js` da uch tilda ham `courseItems` ga nom va tavsif yozing.
-- **Matnlar va FAQ**: `assets/js/i18n.js`.
-
-### Arizalar (`LEAD_ENDPOINT`)
-
-`null` boʻlsa, forma arizani hech qayerga yubormaydi: foydalanuvchiga tayyor matnni nusxalab Telegram yoki telefon orqali bogʻlanish taklif qilinadi.
-
-Server manzili yozilsa, quyidagi JSON `POST` qilinadi (2xx javob — muvaffaqiyat):
-
-```json
-{"name":"","phone":"+998901234567","course":"ielts","format":"group","comment":"","lang":"uz","source":"website"}
-```
-
-Server boshqa domenda boʻlsa, unda CORS ruxsati kerak. Spamdan himoya va tekshiruvlarni serverda ham bajaring.
-Telegram bot tokenini hech qachon sayt kodiga yozmang.
-
-## Deploy: GitHub Pages
-
-1. Fayllarni GitHub repozitoriyasiga yuklang.
-2. Settings → Pages → Source: *Deploy from a branch*, `main` / `/ (root)`.
-3. Oʻz domeningiz uchun Pages sozlamasida `kedu.uz` ni kiriting va DNS yozuvlarini GitHub koʻrsatmasi boʻyicha qoʻying.
-
-## Deploy: nginx
+Shablon, `i18n.js` yoki `config.js` oʻzgarsa, sahifalarni qayta yigʻing va natijani commit qiling:
 
 ```bash
-rsync -av --delete --exclude .git ./ user@server:/var/www/kedu.uz/
+node tools/build.mjs
 ```
 
-```nginx
-server {
-    listen 80;
-    server_name kedu.uz www.kedu.uz;
-    root /var/www/kedu.uz;
-    index index.html;
-    location / { try_files $uri $uri/ =404; }
-}
-```
+Tayyor `*/index.html` fayllarini qoʻlda tahrirlamang — keyingi yigʻishda ustidan yoziladi.
 
-HTTPS uchun: `sudo certbot --nginx -d kedu.uz -d www.kedu.uz`
+## Maʼlumot qoʻshish (`config.js`)
+
+- Telefonlar `contacts`, ijtimoiy tarmoqlar `social`, filiallar `branches` (JSON-LD shulardan yigʻiladi).
+- Kingdom Academy: `academy.courses` — faqat `status: "active"` kurslar chiqadi; `age`, `duration`, `schedule` boʻsh boʻlsa saytda “Telefon orqali aniqlang”. Yangi kurs uchun `courses` va `i18n.js → courseItems` ga ham qoʻshing.
+- `academy.projects`, `teachers`, `results`, `news`, `gallery` — faqat haqiqiy maʼlumot va rozilik bilan. Boʻsh boʻlsa boʻlim koʻrinmaydi.
+- Arizalar: `LEAD_ENDPOINT` (`null` — Telegram/telefon orqali qoʻlda yuborish taklif qilinadi). Payload: `name, phone, course, format, comment, lang, source`.
+
+Narxlar ataylab koʻrsatilmaydi. Oʻzbekcha matnda oʻ va gʻ uchun `ʻ` (U+02BB) ishlating.

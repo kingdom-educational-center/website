@@ -1,0 +1,40 @@
+    <section class="page-hero">
+      <div class="container">
+        <p class="label" data-i18n="admissions.label"></p>
+        <h1 class="display" data-i18n="admissions.title"></h1>
+        <p class="lead" data-i18n="admissions.lead"></p>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="start">
+      <div class="container">
+        <header class="head">
+          <h2 data-i18n="start.title"></h2>
+        </header>
+        {{steps}}
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="container split">
+        <div>
+          <h2 data-i18n="admissions.paymentTitle"></h2>
+          <p class="lead" data-i18n="admissions.paymentText"></p>
+        </div>
+        <div>
+          <h2 class="h3" data-i18n="admissions.formatsTitle"></h2>
+          {{formats}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container split">
+        <header class="head">
+          <h2 data-i18n="admissions.faqTitle"></h2>
+        </header>
+        <div class="faq" id="faqList" data-faq="admissions"></div>
+      </div>
+    </section>
+
+    {{form}}

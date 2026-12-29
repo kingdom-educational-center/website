@@ -1,0 +1,36 @@
+    <section class="page-hero">
+      <div class="container">
+        <p class="label" data-i18n="courses.label"></p>
+        <h1 class="display" data-i18n="courses.title"></h1>
+        <p class="lead" data-i18n="courses.lead"></p>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="catalog">
+      <div class="container">
+        <div class="tabs" id="courseTabs" role="tablist" data-i18n-label="a11y.filter">
+          <button type="button" role="tab" id="tab-all" data-tab="all" aria-controls="courseList" aria-selected="true" tabindex="0" data-i18n="tabs.all"></button>
+          <button type="button" role="tab" id="tab-languages" data-tab="languages" aria-controls="courseList" aria-selected="false" tabindex="-1" data-i18n="tabs.languages"></button>
+          <button type="button" role="tab" id="tab-exams" data-tab="exams" aria-controls="courseList" aria-selected="false" tabindex="-1" data-i18n="tabs.exams"></button>
+          <button type="button" role="tab" id="tab-exact" data-tab="exact" aria-controls="courseList" aria-selected="false" tabindex="-1" data-i18n="tabs.exact"></button>
+          <button type="button" role="tab" id="tab-kids" data-tab="kids" aria-controls="courseList" aria-selected="false" tabindex="-1" data-i18n="tabs.kids"></button>
+          <button type="button" role="tab" id="tab-it" data-tab="it" aria-controls="courseList" aria-selected="false" tabindex="-1" data-i18n="tabs.it"></button>
+        </div>
+        <div class="catalog" id="courseList" role="tabpanel" aria-labelledby="tab-all"></div>
+        <a class="rowlink" href="../corporate/">
+          <span><strong data-i18n="courses.corporateTitle"></strong><span data-i18n="courses.corporateText"></span></span>{{arrow}}
+        </a>
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="container">
+        <header class="head">
+          <h2 data-i18n="courses.formatsTitle"></h2>
+          <p class="lead" data-i18n="courses.consult"></p>
+        </header>
+        {{formats}}
+      </div>
+    </section>
+
+    {{form}}

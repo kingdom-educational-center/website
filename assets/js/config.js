@@ -75,6 +75,7 @@ window.KINGDOM_CONFIG = {
       landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi va saroyi", ru: "Ориентир: метро и дворец «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station and palace" },
       hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
       phone: "+998 78 113 70 09",
+      academy: true,       // Kingdom Academy (IT va robototexnika) shu binoda — owner, 2026-12-29
       geo: { lat: 41.308232, lng: 69.244765 },
       mapUrl: "https://yandex.uz/maps/?pt=69.244765,41.308232&z=17&l=map",
     },
@@ -112,7 +113,7 @@ window.KINGDOM_CONFIG = {
    * - Korean, Arabic, biology, chemistry, history: HISTORICAL — not listed
    */
   // Kurs kategoriyalari (nomlari i18n.js ichida).
-  courseCategories: ["languages", "exams", "exact", "kids"],
+  courseCategories: ["languages", "exams", "exact", "kids", "it"],
 
   // Kurs nomi va tavsifi i18n.js ichida (id boʻyicha).
   // language — oʻqitiladigan til (statistikadagi "tillar" soni shundan hisoblanadi).
@@ -131,14 +132,41 @@ window.KINGDOM_CONFIG = {
     { id: "pochemuchka",      category: "kids",      mono: "?" },
     { id: "prodlyonka",       category: "kids",      mono: "A+" },
     { id: "chess",            category: "kids",      mono: "♞\uFE0E" },
+    { id: "robotics",         category: "it",        mono: "IT" },   // Kingdom Academy
   ],
+
+  /* _sources: academy
+   * - Kingdom Academy = Kingdom Education's IT and robotics direction; lessons in the Furqat 11A building
+   *   (Xalqlar doʻstligi); robotics course opened: owner brief + answer, 2026-12-29 — COMPANY_REPORTED
+   * - age, duration, schedule, kit: not confirmed yet — null (site shows "telefon orqali aniqlang")
+   * - other IT courses (programming, AI, electronics): NOT confirmed — do not add with status "active"
+   */
+  academy: {
+    branch: 0, // branches[] index
+    // Kengayadigan katalog: faqat status "active" boʻlganlari saytda chiqadi.
+    // Yangi kurs: { id, status: "active", age, duration, schedule } + i18n.js courseItems.<id>.
+    courses: [
+      { id: "robotics", status: "active", age: null, duration: null, schedule: null },
+    ],
+    // Oʻquvchilar loyihalari (faqat haqiqiy, ota-ona roziligi bilan). Boʻsh boʻlsa, boʻlim koʻrinmaydi.
+    // { title: {uz,ru,en}, text: {uz,ru,en}, image: "assets/img/academy/x.webp", width, height }
+    projects: [],
+  },
+
+  // Yangiliklar. Boʻsh boʻlsa, sahifada "tayyorlanmoqda" yozuvi chiqadi (sahifa menyuda yoʻq).
+  // { date: "2027-01-15", title: {uz,ru,en}, text: {uz,ru,en}, image?, width?, height? }
+  news: [],
 
   /* _sources: faq
    * - answers only restate facts from company / contacts / branches / courses above and the form flow
    *   (free trial: kursy.uz and the current site, 2026-12-28 — COMPANY_REPORTED)
    */
   // Savol-javob tartibi; matnlar i18n.js ichida (faq.items.<id>).
-  faq: ["trial", "payment", "groups", "ages", "days", "branches", "corporate"],
+  faq: {
+    home: ["trial", "payment", "ages", "branches"],
+    admissions: ["trial", "payment", "groups", "ages", "days", "branches", "corporate"],
+    academy: ["academyWhere", "academyAge", "academyStart", "payment"],
+  },
 
   /* _sources: teachers, results, gallery
    * - official site archive, kingdomedu.uz snapshot 2026-02-17 | web archive | checked 2026-12-28 | COMPANY_REPORTED

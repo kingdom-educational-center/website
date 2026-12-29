@@ -1,0 +1,83 @@
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__main">
+          <p class="eyebrow" data-i18n="home.eyebrow"></p>
+          <h1 class="display"><span data-i18n="home.titleA"></span> <em class="accent" data-i18n="home.titleB"></em></h1>
+          <p class="lead" data-i18n="home.lead"></p>
+          <div class="actions" id="heroActions">
+            <a class="btn btn--accent btn--lg" href="#apply"><span data-i18n="home.cta"></span>{{arrow}}</a>
+            <a class="btn btn--line btn--lg" href="courses/" data-i18n="home.ctaCourses"></a>
+          </div>
+        </div>
+        <dl class="facts" id="factList"></dl>
+      </div>
+      <div class="container">
+        <figure class="banner">
+          <picture>
+            <source type="image/webp" srcset="assets/img/brand/hero-banner-640.webp 640w, assets/img/brand/hero-banner-1000.webp 1000w, assets/img/brand/hero-banner-1600.webp 1600w, assets/img/brand/hero-banner-2400.webp 2400w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1263px) calc(100vw - 64px), 1200px">
+            <img src="assets/img/brand/hero-banner-1600.jpg" width="3264" height="1440" fetchpriority="high" data-i18n-alt="home.bannerAlt">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="container">
+        <header class="head">
+          <p class="label" data-i18n="home.directionsLabel"></p>
+          <h2 data-i18n="home.directionsTitle"></h2>
+          <p class="lead" data-i18n="home.directionsSub"></p>
+        </header>
+        <ol class="index" id="directionList"></ol>
+        <p class="more"><a class="link" href="courses/"><span data-i18n="common.allCourses"></span>{{arrow}}</a></p>
+      </div>
+    </section>
+
+    <section class="section dark" id="academy">
+      <div class="container split">
+        <div>
+          <p class="label" data-i18n="home.academyLabel"></p>
+          <h2 class="display display--md"><span data-i18n="home.academyTitle"></span> <em class="accent" data-i18n="home.academyAccent"></em></h2>
+        </div>
+        <div>
+          <p class="lead" data-i18n="home.academyLead"></p>
+          <div class="actions">
+            <a class="btn btn--accent" href="academy/"><span data-i18n="home.academyCta"></span>{{arrow}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="container">
+        <header class="head">
+          <p class="label" data-i18n="home.startLabel"></p>
+          <h2 data-i18n="start.title"></h2>
+        </header>
+        {{steps}}
+      </div>
+    </section>
+
+    <section class="section tint" id="branches">
+      <div class="container">
+        <header class="head">
+          <p class="label" data-i18n="home.branchesLabel"></p>
+          <h2 data-i18n="home.branchesTitle"></h2>
+        </header>
+        <ul class="rows" id="branchMini"></ul>
+        <p class="more"><a class="link" href="branches/"><span data-i18n="home.branchesCta"></span>{{arrow}}</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container split">
+        <header class="head">
+          <p class="label" data-i18n="home.faqLabel"></p>
+          <h2 data-i18n="faq.title"></h2>
+          <p class="more"><a class="link" href="admissions/"><span data-i18n="home.faqCta"></span>{{arrow}}</a></p>
+        </header>
+        <div class="faq" id="faqList" data-faq="home"></div>
+      </div>
+    </section>
+
+    {{form}}

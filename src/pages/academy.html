@@ -1,15 +1,16 @@
-    <section class="page-hero page-hero--dark">
-      <div class="container split">
-        <div>
-          <p class="label" data-i18n="academy.eyebrow"></p>
-          <h1 class="display"><span data-i18n="academy.title"></span> <em class="accent" data-i18n="academy.accent"></em></h1>
-        </div>
-        <div>
-          <p class="lead" data-i18n="academy.lead"></p>
-          <div class="actions" id="heroActions">
-            <a class="btn btn--accent btn--lg" href="#apply"><span data-i18n="academy.cta"></span>{{arrow}}</a>
-            <a class="btn btn--line btn--lg" href="#place" data-i18n="academy.ctaPlace"></a>
+    <section class="section section--flush section--top">
+      <div class="container">
+        <div class="feature feature--hero">
+          <div class="feature__text">
+            <p class="badge badge--dark"><span class="badge__dot" aria-hidden="true"></span><span data-i18n="academy.eyebrow"></span></p>
+            <h1 class="display"><span data-i18n="academy.title"></span> <em class="accent" data-i18n="academy.accent"></em></h1>
+            <p class="lead" data-i18n="academy.lead"></p>
+            <div class="actions" id="heroActions">
+              <a class="btn btn--accent btn--lg" href="#apply"><span data-i18n="academy.cta"></span>{{arrow}}</a>
+              <a class="btn btn--outline-light btn--lg" href="#place" data-i18n="academy.ctaPlace"></a>
+            </div>
           </div>
+          <div class="feature__art"><img class="robot" src="{{root}}assets/img/academy-robot.webp" width="880" height="1307" data-i18n-alt="academy.robotAlt"></div>
         </div>
       </div>
     </section>
@@ -25,13 +26,13 @@
       </div>
     </section>
 
-    <section class="section tint" id="lab">
+    <section class="section soft" id="lab">
       <div class="container split">
         <header class="head">
           <p class="label" data-i18n="academy.labLabel"></p>
           <h2 data-i18n="academy.labTitle"></h2>
         </header>
-        <p class="lead" data-i18n="academy.labText"></p>
+        <div class="card card--icon">{{icon:lab}}<p class="lead" data-i18n="academy.labText"></p></div>
       </div>
     </section>
 
@@ -42,9 +43,9 @@
           <h2 data-i18n="academy.practiceTitle"></h2>
         </header>
         <ol class="steps">
-          <li><span class="steps__num" aria-hidden="true">01</span><h3 data-i18n="academy.practice.0.title"></h3><p data-i18n="academy.practice.0.text"></p></li>
-          <li><span class="steps__num" aria-hidden="true">02</span><h3 data-i18n="academy.practice.1.title"></h3><p data-i18n="academy.practice.1.text"></p></li>
-          <li><span class="steps__num" aria-hidden="true">03</span><h3 data-i18n="academy.practice.2.title"></h3><p data-i18n="academy.practice.2.text"></p></li>
+          <li><span class="steps__num" aria-hidden="true">01</span>{{icon:build}}<h3 data-i18n="academy.practice.0.title"></h3><p data-i18n="academy.practice.0.text"></p></li>
+          <li><span class="steps__num" aria-hidden="true">02</span>{{icon:code}}<h3 data-i18n="academy.practice.1.title"></h3><p data-i18n="academy.practice.1.text"></p></li>
+          <li><span class="steps__num" aria-hidden="true">03</span>{{icon:check}}<h3 data-i18n="academy.practice.2.title"></h3><p data-i18n="academy.practice.2.text"></p></li>
         </ol>
       </div>
     </section>
@@ -59,7 +60,7 @@
       </div>
     </section>
 
-    <section class="section tint" id="parents">
+    <section class="section soft" id="parents">
       <div class="container split">
         <header class="head">
           <p class="label" data-i18n="academy.parentsLabel"></p>
@@ -76,12 +77,12 @@
           <p class="label" data-i18n="academy.catalogLabel"></p>
           <h2 data-i18n="academy.catalogTitle"></h2>
         </header>
-        <ul class="catalog__list" id="academyCatalog"></ul>
+        <ul class="cgrid" id="academyCatalog"></ul>
         <p class="note" data-i18n="academy.catalogNote"></p>
       </div>
     </section>
 
-    <section class="section tint" id="place">
+    <section class="section soft" id="place">
       <div class="container split">
         <header class="head">
           <p class="label" data-i18n="academy.placeLabel"></p>

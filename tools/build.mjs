@@ -50,6 +50,25 @@ const LOGO = (root, light) => {
 };
 
 const ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const CUBE = '<svg class="cube" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.68 44 18.23V29.77L24 41.32 4 29.77V18.23ZM14 12.45 44 29.77M4 18.23 34 35.55M34 12.45 14 24M34 24 14 35.55"/></svg>';
+const ICONS = {
+  languages: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9",
+  exams: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12M8.5 14 7 21l5-2.5 5 2.5-1.5-7",
+  robot: "M12 3v3M7 6h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3M9 11h.01M15 11h.01M9.5 15h5M2 11v3M22 11v3",
+  pin: "M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2",
+  build: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+  code: "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14",
+  check: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M8 12.5l2.5 2.5L16 9.5",
+  lab: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9",
+  parents: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M17 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M2.5 20a5.5 5.5 0 0 1 11 0M14 20a4 4 0 0 1 7.5-2",
+  briefcase: "M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12.5h18",
+  calendar: "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M3 10h18M8 3v4M16 3v4",
+  wallet: "M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12M16 14h.01",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  chat: "M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9",
+};
+const icon = (name) => `<span class="tile" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg></span>`;
 const CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>';
 
 function langButtons() {
@@ -66,32 +85,26 @@ function header(page, root) {
   const apply = page.form ? "#apply" : `${root}admissions/#apply`;
   const c = config.contacts;
   return `<a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <p><span data-i18n="topbar.address"></span><span class="topbar__sep" aria-hidden="true">·</span><span data-i18n="topbar.hours"></span></p>
-      <div class="topbar__right">
-        <a data-phone="phone" href="${telHref(c.phone)}">${esc(c.phone)}</a>
-        <a data-phone="phone2" href="${telHref(c.phone2)}">${esc(c.phone2)}</a>
-        ${langButtons()}
-      </div>
-    </div>
-  </div>
   <header class="header">
-    <div class="container header__inner">
-      <a class="brand" href="${root || "./"}" aria-label="Kingdom Education — ${esc(t("nav.home"))}">
-        ${LOGO(root, false)}
-      </a>
-      <nav class="nav" id="nav" data-i18n-label="a11y.mainNav">
-        <ul class="nav__links">
+    <div class="container">
+      <div class="header__bar">
+        <a class="brand" href="${root || "./"}" aria-label="Kingdom Education — ${esc(t("nav.home"))}">
+          ${LOGO(root, true).replace(' loading="lazy"', "")}
+        </a>
+        <nav class="nav" id="nav" data-i18n-label="a11y.mainNav">
+          <ul class="nav__links">
             ${links}
-        </ul>
-        <div class="nav__extra">
-          ${langButtons()}
-          <a class="nav__phone" data-phone="phone" href="${telHref(c.phone)}">${esc(c.phone)}</a>
-        </div>
-      </nav>
-      <a class="btn btn--accent header__cta" href="${apply}" data-i18n="nav.apply"></a>
-      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu"><span></span><span></span></button>
+          </ul>
+          <div class="nav__extra">
+            ${langButtons()}
+            <a class="nav__phone" data-phone="phone" href="${telHref(c.phone)}">${esc(c.phone)}</a>
+            <a class="btn btn--accent" href="${apply}" data-i18n="home.cta"></a>
+          </div>
+        </nav>
+        <div class="header__lang">${langButtons()}</div>
+        <a class="btn btn--accent header__cta" href="${apply}" data-i18n="nav.apply"></a>
+        <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>`;
 }
@@ -100,7 +113,23 @@ function footer(page, root) {
   const links = PAGES.filter((p) => !p.hidden).map((p) =>
     `<li><a href="${root}${p.path || (root ? "" : "./")}" data-i18n="nav.${p.id}"></a></li>`).join("\n            ");
   const apply = page.form ? "#apply" : `${root}admissions/#apply`;
-  return `<footer class="footer">
+  // pages without their own form end with a call to action
+  const cta = page.form ? "" : `<section class="cta-wrap">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <p class="cta__title" data-i18n="footer.tagline"></p>
+          <p class="cta__text" data-i18n="home.ctaText"></p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" href="${apply}"><span data-i18n="home.cta"></span>${ARROW}</a>
+          <a class="btn btn--outline-light btn--lg" data-phone="phone" href="${telHref(config.contacts.phone)}">${esc(config.contacts.phone)}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  `;
+  return `${cta}<footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="brand" href="${root || "./"}" aria-label="Kingdom Education — ${esc(t("nav.home"))}">${LOGO(root, true)}</a>
@@ -128,8 +157,8 @@ function footer(page, root) {
   </footer>
 
   <nav class="bar" id="bar" data-i18n-label="a11y.quick" hidden>
-    <a class="btn btn--ghost" data-phone="phone" href="${telHref(config.contacts.phone)}" data-i18n="bar.call"></a>
-    <a class="btn btn--ghost" id="barTelegram" href="${config.social.telegram}" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn btn--soft" data-phone="phone" href="${telHref(config.contacts.phone)}" data-i18n="bar.call"></a>
+    <a class="btn btn--soft" id="barTelegram" href="${config.social.telegram}" target="_blank" rel="noopener">Telegram</a>
     <a class="btn btn--accent" href="${apply}" data-i18n="bar.apply"></a>
   </nav>`;
 }
@@ -152,7 +181,8 @@ function form(variant) {
           ${keys.map((k) => `<li>${CHECK}<span data-i18n="form.${k}"></span></li>`).join("\n          ")}
         </ul>` : "";
   return `<section class="section apply" id="apply">
-    <div class="container apply__grid">
+    <div class="container">
+    <div class="apply__grid">
       <header class="apply__intro">
         <p class="label" data-i18n="form.label"></p>
         <h2 data-i18n="${title}"></h2>
@@ -184,6 +214,7 @@ function form(variant) {
         </form>
         <div id="formResult" class="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
       </div>
+    </div>
     </div>
   </section>`;
 }
@@ -222,7 +253,7 @@ function jsonLd(page, root) {
     name: b.name.uz,
     parentOrganization: { "@id": SITE + "#org" },
     ...(b.phone ? { telephone: b.phone.replace(/\s/g, "") } : {}),
-    address: { "@type": "PostalAddress", streetAddress: b.address.uz.replace(/^Toshkent, /, ""), addressLocality: "Toshkent", addressCountry: "UZ" },
+    address: { "@type": "PostalAddress", streetAddress: b.address.uz.replace(/^Toşkent, /, ""), addressLocality: "Toşkent", addressCountry: "UZ" },
     ...(b.geo ? { geo: { "@type": "GeoCoordinates", latitude: b.geo.lat, longitude: b.geo.lng } } : {}),
     ...(b.hours ? { openingHours: "Mo-Sa 09:00-21:00" } : {}),
   });
@@ -254,9 +285,6 @@ function head(page, root) {
   const desc = esc(t(`pages.${page.id}.description`));
   const alt = page.hidden ? "" : ["uz", "ru", "en"].map((l) => `<link rel="alternate" hreflang="${l}" href="${url}?lang=${l}">`).join("\n  ") +
     `\n  <link rel="alternate" hreflang="x-default" href="${url}">`;
-  const banner = page.id === "home"
-    ? `\n  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/brand/hero-banner-640.webp 640w, assets/img/brand/hero-banner-1000.webp 1000w, assets/img/brand/hero-banner-1600.webp 1600w, assets/img/brand/hero-banner-2400.webp 2400w" imagesizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1263px) calc(100vw - 64px), 1200px" fetchpriority="high">`
-    : "";
   return `<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -275,7 +303,7 @@ function head(page, root) {
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${SITE}assets/img/brand/og-banner.jpg">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#16041f">
   <link rel="icon" href="${root}favicon.ico" sizes="32x32">
   <link rel="icon" href="${root}assets/img/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="${root}assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -283,12 +311,14 @@ function head(page, root) {
   <link rel="icon" href="${root}assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="${root}assets/img/apple-touch-icon.png">
   <link rel="manifest" href="${root}site.webmanifest">
-  <link rel="preload" href="${root}assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>${banner}
+  <link rel="preload" href="${root}assets/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/geologica-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/css/style.css">
   <noscript><style>.tabs{display:none}</style></noscript>
   <script src="${root}assets/js/config.js" defer blocking="render"></script>
   <script src="${root}assets/js/i18n.js" defer blocking="render"></script>
   <script src="${root}assets/js/main.js" defer blocking="render"></script>
+  <script src="${root}assets/js/scene.js" defer></script>
   ${jsonLd(page, root)}
 </head>`;
 }
@@ -316,6 +346,8 @@ function build(page) {
     .replace(/\{\{crumbs\}\}/g, () => crumbs(page, root))
     .replace(/\{\{root\}\}/g, root)
     .replace(/\{\{arrow\}\}/g, ARROW)
+    .replace(/\{\{cube\}\}/g, CUBE)
+    .replace(/\{\{icon:(\w+)\}\}/g, (all, name) => icon(name))
     .replace(/\{\{check\}\}/g, CHECK)
     .replace(/\{\{phone:(\w+)\}\}/g, (all, key) => {
       const phone = key === "corporate" ? config.corporate.phone : config.contacts[key];
@@ -328,7 +360,7 @@ ${head(page, root)}
   ${header(page, root)}
 
   <main id="main">
-    <noscript><p class="container noscript">Sayt toʻliq ishlashi uchun JavaScript yoqilgan boʻlishi kerak. / Включите JavaScript. / Please enable JavaScript. ${esc(config.contacts.phone)}</p></noscript>
+    <noscript><p class="container noscript">Sayt tōliq işlaşi uçun JavaScript yoqilgan bōlişi kerak. / Включите JavaScript. / Please enable JavaScript. ${esc(config.contacts.phone)}</p></noscript>
     ${crumbs(page, root)}
 ${body.trimEnd()}
   </main>

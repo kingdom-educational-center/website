@@ -30,3 +30,9 @@ Holat: lokal, **commit/push qilinmagan** — egasining koʻrib chiqishi kutilmoq
 - Forma (soxta endpoint, haqiqiy ariza yuborilmadi): validatsiya, kurs tanlash, Courses’dan oldindan tanlash, Academy → robotics, Corporate → izoh, server xatosi, qoʻlda yuborish, honeypot — **hammasi oʻtdi**.
 - Lighthouse (lokal): Home mobil 96/100/100/100, desktop 100×4; Academy 96/100/100/100; Courses 94/100/100/100; Admissions 97/100/100/100; CLS 0.
 - SEO: har sahifada alohida title/description, canonical, hreflang (uz/ru/en/x-default), JSON-LD (EducationalOrganization, Course, BreadcrumbList); sitemap — 8 ochiq sahifa.
+
+## 2-versiya: zamonaviy dizayn (2026-12-29, egasining fikri: "zamonaviy boʻlishi kerak")
+- Raqobatchilar (Cambridge, Inter Nation, Registon, Robbit, Robify) skrinshotlari solishtirildi: yumaloq pill menyu, kartochkalar, rangli ikonka plitalari, statistika kartalari, katta CTA banner.
+- Kingdom uslubida qayta ishlandi: suzuvchi pill header, bosh sahifada brend vizual (Kingdom kubi) + suzuvchi belgilar, 4 ta statistika kartasi, yoʻnalish kartalari (Academy — toʻq rangda), Academy uchun toʻq binafsha blok va robot illyustratsiyasi, kurs kartalari va pill filtrlar, filial kartalari, savol-javob kartalari, forma yumaloq panelda, formasiz sahifalarda CTA banner, footer yumaloq burchakli.
+- Matn va maʼlumot oʻzgarmadi (faqat tasdiqlangan qisqa yozuvlar: “5 ta til — 1 oʻquv markazda”, “Sinov darsi bepul”, ish vaqti).
+- Tekshiruv: 11 sahifa × 3 til — 0 muammo; forma testlari oʻtdi; Lighthouse mobil: Home 95, Academy 95, Courses 94; a11y/bp/seo 100.

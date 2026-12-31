@@ -14,16 +14,16 @@
         </div>
         <div>
           <h2 class="h3" data-i18n="about.numbersTitle"></h2>
-          <dl class="facts facts--stack" id="factList"></dl>
+          <dl class="stats stats--stack" id="factList"></dl>
           <p class="note" data-i18n="common.source"></p>
         </div>
       </div>
     </section>
 
-    <section class="section tint">
+    <section class="section soft">
       <div class="container split">
         <h2 data-i18n="about.whoTitle"></h2>
-        <ul class="ticks">
+        <ul class="ticks ticks--cards">
           <li>{{check}}<span data-i18n="about.who.0"></span></li>
           <li>{{check}}<span data-i18n="about.who.1"></span></li>
           <li>{{check}}<span data-i18n="about.who.2"></span></li>
@@ -38,7 +38,7 @@
         <header class="head">
           <h2 data-i18n="about.directionsTitle"></h2>
         </header>
-        <ol class="index" id="directionList"></ol>
+        <ul class="dgrid" id="directionList"></ul>
       </div>
     </section>
 
@@ -51,12 +51,16 @@
       </div>
     </section>
 
-    <section class="section dark">
-      <div class="container split">
-        <h2 class="display display--md"><span data-i18n="about.academyTitle"></span></h2>
-        <div>
-          <p class="lead" data-i18n="about.academyText"></p>
-          <div class="actions"><a class="btn btn--accent" href="../academy/"><span data-i18n="home.academyCta"></span>{{arrow}}</a></div>
+    <section class="section section--flush">
+      <div class="container">
+        <div class="feature feature--hero">
+          <div class="feature__text">
+            <p class="badge badge--dark"><span class="badge__dot" aria-hidden="true"></span><span data-i18n="home.academyLabel"></span></p>
+            <h2 class="display display--md"><span data-i18n="about.academyTitle"></span> <em class="accent" data-i18n="home.academyAccent"></em></h2>
+            <p class="lead" data-i18n="about.academyText"></p>
+            <div class="actions"><a class="btn btn--accent btn--lg" href="../academy/"><span data-i18n="home.academyCta"></span>{{arrow}}</a></div>
+          </div>
+          <div class="feature__art"><img class="robot" src="{{root}}assets/img/academy-robot.webp" width="880" height="1307" alt="" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -69,9 +73,5 @@
             <img src="../assets/img/brand/hero-banner-1600.jpg" width="3264" height="1440" loading="lazy" data-i18n-alt="home.bannerAlt">
           </picture>
         </figure>
-        <div class="cta-line">
-          <p class="h3" data-i18n="start.title"></p>
-          <a class="btn btn--accent" href="../admissions/#apply"><span data-i18n="home.cta"></span>{{arrow}}</a>
-        </div>
       </div>
     </section>

@@ -59,7 +59,14 @@
     clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2",
     metro: "M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M5 10h14M9 13.5h.01M15 13.5h.01M8 21l2-4M16 21l-2-4",
     phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+    languages: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9",
+    exams: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12M8.5 14 7 21l5-2.5 5 2.5-1.5-7",
+    exact: "M17 6V4H6l7 8-7 8h11v-2",
+    kids: "M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z",
+    it: "M12 3v3M7 6h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3M9 11h.01M15 11h.01M9.5 15h5M2 11v3M22 11v3",
+    corporate: "M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12.5h18",
   };
+  const tile = (name) => el("span", { class: "tile", "aria-hidden": "true" }, icon(ICONS[name]));
 
   function icon(path) {
     const ns = "http://www.w3.org/2000/svg";
@@ -95,25 +102,38 @@
       el("div", {}, el("dt", {}, label), el("dd", {}, String(value)))));
   }
 
-  // numbered programme index (home, about)
+  // programme cards (home, about)
   function renderDirections() {
     const list = $("#directionList");
     if (!list) return;
     const rows = config.courseCategories.map((category) => ({
+      key: category,
       href: category === "it" ? ROOT + "academy/" : ROOT + "courses/?tab=" + category + "#catalog",
       name: t("categories." + category),
       text: t("categoryText." + category),
-      items: coursesIn(category).map((c) => t("courseItems")[c.id].name).join(" · "),
+      items: coursesIn(category).map((c) => t("courseItems")[c.id].name),
     }));
-    rows.push({ href: ROOT + "corporate/", name: t("courses.corporateTitle"), text: t("courses.corporateText"), items: t("corporate.languages").join(" · ") });
-    list.replaceChildren(...rows.map((row, i) =>
-      el("li", {}, el("a", { href: row.href, class: "index__row" },
-        el("span", { class: "index__num", "aria-hidden": "true" }, pad(i + 1)),
-        el("span", { class: "index__body" },
-          el("span", { class: "index__name" }, row.name),
-          el("span", { class: "index__text" }, row.text),
-          el("span", { class: "index__items" }, row.items)),
-        icon(ICONS.arrow)))));
+    rows.push({ key: "corporate", href: ROOT + "corporate/", name: t("courses.corporateTitle"), text: t("courses.corporateText"), items: t("corporate.languages") });
+    list.replaceChildren(...rows.map((row) =>
+      el("li", {}, el("a", { href: row.href, class: "dcard" + (row.key === "it" ? " dcard--dark" : "") },
+        el("span", { class: "dcard__top" }, tile(row.key), el("span", { class: "dcard__go", "aria-hidden": "true" }, icon(ICONS.arrow))),
+        el("span", { class: "dcard__name" }, row.name),
+        el("span", { class: "dcard__text" }, row.text),
+        el("span", { class: "dcard__chips" }, ...row.items.map((name) => el("span", {}, name)))))));
+  }
+
+  // names inside the home page scroll scenes
+  function renderScenes() {
+    [["sceneLanguages", "languages"], ["sceneExams", "exams"]].forEach(([id, category]) => {
+      const list = $("#" + id);
+      if (list) list.replaceChildren(...coursesIn(category).map((c) =>
+        {
+        const name = t("courseItems")[c.id].name;
+        // "IELTS IELTS" helps nobody: when the code already is the name, show it once
+        const same = name === c.mono;
+        return el("li", {}, el("span", { class: "chapter__code", "aria-hidden": same ? null : "true" }, c.mono), same ? null : el("span", {}, name));
+      }));
+    });
   }
 
   /* ---------- course catalogue (courses page) ---------- */
@@ -133,10 +153,9 @@
     const info = t("courseItems")[course.id];
     return el("li", {}, el("a", { href: "#apply", class: "course", onclick: () => pickCourse(course.id) },
       el("span", { class: "course__mono", "aria-hidden": "true" }, course.mono),
-      el("span", { class: "course__text" },
-        el("span", { class: "course__name" }, info.name),
-        el("span", { class: "course__desc", "data-id": course.id }, info.desc)),
-      el("span", { class: "course__go" }, el("span", { class: "course__enroll" }, t("courses.enroll")), icon(ICONS.arrow))));
+      el("span", { class: "course__name" }, info.name),
+      el("span", { class: "course__desc", "data-id": course.id }, info.desc),
+      el("span", { class: "course__go" }, t("courses.enroll"), icon(ICONS.arrow))));
   }
 
   function renderCourses() {
@@ -154,10 +173,11 @@
     list.replaceChildren(...categories.map((category) =>
       el("section", { class: "catalog__group", id: "cat-" + category },
         el("header", { class: "catalog__head" },
+          tile(category),
           el("h2", {}, t("categories." + category)),
           el("p", {}, t("categoryText." + category)),
           el("span", { class: "count" }, countLabel(coursesIn(category).length))),
-        el("ul", { class: "catalog__list" }, ...coursesIn(category).map(courseRow)),
+        el("ul", { class: "cgrid" }, ...coursesIn(category).map(courseRow)),
         category === "it" ? el("p", { class: "more" }, el("a", { class: "link", href: ROOT + "academy/" }, t("home.academyCta"), icon(ICONS.arrow))) : null)));
   }
 
@@ -307,7 +327,7 @@
       frame.focus({ preventScroll: true });
     } }, icon(ICONS.pin), t("map.show"));
     return el("li", { class: "branch" },
-      branch.academy ? el("p", { class: "branch__tag" }, t("branches.academyTag")) : null,
+      el("div", { class: "branch__top" }, tile("pin"), branch.academy ? el("span", { class: "branch__tag" }, t("branches.academyTag")) : null),
       el("h2", { class: "h3" }, branch.name[lang]),
       el("ul", { class: "branch__info" },
         row("pin", branch.address[lang]),
@@ -330,11 +350,11 @@
     if (one) one.replaceChildren(branchCard(academyBranch(), "academy"));
     const mini = $("#branchMini");
     if (mini) mini.replaceChildren(...config.branches.map((b) =>
-      el("li", {}, el("a", { href: ROOT + "branches/", class: "rows__item" },
-        el("span", { class: "rows__name" }, b.name[lang]),
-        el("span", { class: "rows__text" }, b.address[lang]),
-        el("span", { class: "rows__meta" }, b.hours ? b.hours[lang] : t("branches.hoursUnknown")),
-        icon(ICONS.arrow)))));
+      el("li", {}, el("a", { href: ROOT + "branches/", class: "bcard" },
+        el("span", { class: "bcard__top" }, tile("pin"), b.academy ? el("span", { class: "bcard__tag" }, "Kingdom Academy") : null),
+        el("span", { class: "bcard__name" }, b.name[lang]),
+        el("span", { class: "bcard__text" }, b.address[lang]),
+        el("span", { class: "bcard__meta" }, icon(ICONS.clock), b.hours ? b.hours[lang] : t("branches.hoursUnknown"))))));
   }
 
   /* ---------- contacts, socials, phones ---------- */
@@ -400,7 +420,7 @@
       const item = t("faq.items")[id];
       const answer = item.a.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
       const details = el("details", {}, el("summary", {}, item.q), el("p", {}, answer));
-      details.open = Boolean(open[i]);
+      details.open = open.length ? open[i] : i === 0;   // first visit: show one reply
       return details;
     }));
   }
@@ -443,6 +463,7 @@
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     renderFacts();
     renderDirections();
+    renderScenes();
     renderCourses();
     renderAcademy();
     renderPeople();

@@ -1,23 +1,59 @@
-    <section class="hero" id="top">
+    <section class="hero night" id="top">
       <div class="container hero__grid">
         <div class="hero__main">
-          <p class="eyebrow" data-i18n="home.eyebrow"></p>
-          <h1 class="display"><span data-i18n="home.titleA"></span> <em class="accent" data-i18n="home.titleB"></em></h1>
+          <p class="badge"><span class="badge__dot" aria-hidden="true"></span><span data-i18n="home.badge"></span></p>
+          <h1 class="display display--hero"><span data-i18n="home.titleA"></span> <em class="accent" data-i18n="home.titleB"></em></h1>
           <p class="lead" data-i18n="home.lead"></p>
           <div class="actions" id="heroActions">
             <a class="btn btn--accent btn--lg" href="#apply"><span data-i18n="home.cta"></span>{{arrow}}</a>
-            <a class="btn btn--line btn--lg" href="courses/" data-i18n="home.ctaCourses"></a>
+            <a class="btn btn--outline-light btn--lg" href="courses/" data-i18n="home.ctaCourses"></a>
           </div>
+          <ul class="ticks-inline">
+            <li>{{check}}<span data-i18n="home.ticks.0"></span></li>
+            <li>{{check}}<span data-i18n="home.ticks.1"></span></li>
+            <li>{{check}}<span data-i18n="home.ticks.2"></span></li>
+          </ul>
         </div>
-        <dl class="facts" id="factList"></dl>
+        <div class="hero__art" aria-hidden="true">
+          <div class="lattice">{{cube}}</div>
+          <p class="hero__slogan" data-i18n="footer.tagline"></p>
+        </div>
       </div>
       <div class="container">
-        <figure class="banner">
-          <picture>
-            <source type="image/webp" srcset="assets/img/brand/hero-banner-640.webp 640w, assets/img/brand/hero-banner-1000.webp 1000w, assets/img/brand/hero-banner-1600.webp 1600w, assets/img/brand/hero-banner-2400.webp 2400w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1263px) calc(100vw - 64px), 1200px">
-            <img src="assets/img/brand/hero-banner-1600.jpg" width="3264" height="1440" fetchpriority="high" data-i18n-alt="home.bannerAlt">
-          </picture>
-        </figure>
+        <dl class="stats" id="factList" data-i18n-label="home.statsLabel"></dl>
+      </div>
+    </section>
+
+    <section class="scenes night">
+      <div class="scenes__pin">
+        <div class="container scenes__grid">
+          <div class="scenes__stage" aria-hidden="true"><div class="lattice">{{cube}}</div></div>
+          <article class="chapter" data-chapter="languages" data-codes="EN РУ 中 DE TR">
+            <h2 class="chapter__title" data-i18n="categories.languages"></h2>
+            <p class="lead" data-i18n="categoryText.languages"></p>
+            <ul class="chapter__list" id="sceneLanguages"></ul>
+            <a class="link" href="courses/?tab=languages#catalog"><span data-i18n="common.allCourses"></span>{{arrow}}</a>
+          </article>
+          <article class="chapter" data-chapter="exams" data-codes="IELTS SAT CEFR">
+            <h2 class="chapter__title" data-i18n="categories.exams"></h2>
+            <p class="lead" data-i18n="categoryText.exams"></p>
+            <ul class="chapter__list chapter__list--big" id="sceneExams"></ul>
+            <a class="link" href="courses/?tab=exams#catalog"><span data-i18n="common.allCourses"></span>{{arrow}}</a>
+          </article>
+          <article class="chapter chapter--academy" data-chapter="it" id="academy">
+            <p class="badge"><span class="badge__dot" aria-hidden="true"></span><span data-i18n="home.academyLabel"></span></p>
+            <h2 class="chapter__title"><span data-i18n="home.academyTitle"></span> <em class="accent" data-i18n="home.academyAccent"></em></h2>
+            <p class="lead" data-i18n="home.academyLead"></p>
+            <ul class="ticks-inline">
+              <li>{{check}}<span data-i18n="home.academyPoints.0"></span></li>
+              <li>{{check}}<span data-i18n="home.academyPoints.1"></span></li>
+              <li>{{check}}<span data-i18n="home.academyPoints.2"></span></li>
+            </ul>
+            <a class="btn btn--accent btn--lg" href="academy/"><span data-i18n="home.academyCta"></span>{{arrow}}</a>
+            <img class="chapter__robot" src="assets/img/academy-robot.webp" width="880" height="1307" alt="" loading="lazy">
+          </article>
+          <div class="scenes__progress" aria-hidden="true"><i></i></div>
+        </div>
       </div>
     </section>
 
@@ -28,27 +64,12 @@
           <h2 data-i18n="home.directionsTitle"></h2>
           <p class="lead" data-i18n="home.directionsSub"></p>
         </header>
-        <ol class="index" id="directionList"></ol>
+        <ul class="dgrid" id="directionList"></ul>
         <p class="more"><a class="link" href="courses/"><span data-i18n="common.allCourses"></span>{{arrow}}</a></p>
       </div>
     </section>
 
-    <section class="section dark" id="academy">
-      <div class="container split">
-        <div>
-          <p class="label" data-i18n="home.academyLabel"></p>
-          <h2 class="display display--md"><span data-i18n="home.academyTitle"></span> <em class="accent" data-i18n="home.academyAccent"></em></h2>
-        </div>
-        <div>
-          <p class="lead" data-i18n="home.academyLead"></p>
-          <div class="actions">
-            <a class="btn btn--accent" href="academy/"><span data-i18n="home.academyCta"></span>{{arrow}}</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="start">
+    <section class="section night" id="start">
       <div class="container">
         <header class="head">
           <p class="label" data-i18n="home.startLabel"></p>
@@ -58,13 +79,13 @@
       </div>
     </section>
 
-    <section class="section tint" id="branches">
+    <section class="section soft" id="branches">
       <div class="container">
         <header class="head">
           <p class="label" data-i18n="home.branchesLabel"></p>
           <h2 data-i18n="home.branchesTitle"></h2>
         </header>
-        <ul class="rows" id="branchMini"></ul>
+        <ul class="bgrid" id="branchMini"></ul>
         <p class="more"><a class="link" href="branches/"><span data-i18n="home.branchesCta"></span>{{arrow}}</a></p>
       </div>
     </section>

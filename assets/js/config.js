@@ -1,17 +1,17 @@
 /*
- * Kingdom Education — saytdagi barcha oʻzgaruvchan biznes maʼlumotlar.
- * Boʻsh qoldirilgan (yoki oʻchirilgan) kontakt saytda koʻrsatilmaydi.
+ * Kingdom Education — saytdagi barcha o‘zgaruvchan biznes maʼlumotlar.
+ * Bo‘sh qoldirilgan (yoki o‘chirilgan) kontakt saytda ko‘rsatilmaydi.
  *
  * `_sources` izohlari: manba, turi, tekshirilgan sana, holat
  * (VERIFIED / COMPANY_REPORTED / HISTORICAL / CONFLICTING / UNVERIFIED).
- * Toʻliq roʻyxat: docs/SOURCE_REGISTRY.md va docs/CONTENT_AUDIT.md.
+ * To‘liq ro‘yxat: docs/SOURCE_REGISTRY.md va docs/CONTENT_AUDIT.md.
  */
 window.KINGDOM_CONFIG = {
-  // Saytning ochiq manzili (canonical, hreflang). index.html va sitemap.xml bilan bir xil boʻlsin.
+  // Saytning ochiq manzili (canonical, hreflang). index.html va sitemap.xml bilan bir xil bo‘lsin.
   SITE_URL: "https://kingdom-educational-center.github.io/website/",
 
-  // Arizalar yuboriladigan server manzili (POST JSON). null boʻlsa, foydalanuvchiga
-  // Telegram / telefon orqali bogʻlanish taklif qilinadi.
+  // Arizalar yuboriladigan server manzili (POST JSON). null bo‘lsa, foydalanuvchiga
+  // Telegram / telefon orqali bog‘lanish taklif qilinadi.
   // DIQQAT: bu yerga hech qachon bot token yozmang — fayl hammaga ochiq.
   LEAD_ENDPOINT: null,
 
@@ -41,7 +41,7 @@ window.KINGDOM_CONFIG = {
     email: "",
   },
 
-  // Korporativ til kurslari boʻyicha aloqa raqami.
+  // Korporativ til kurslari bo‘yicha aloqa raqami.
   corporate: { phone: "+998 94 928 99 99" },
 
   /* _sources: social
@@ -58,7 +58,7 @@ window.KINGDOM_CONFIG = {
    * - Furqat 11A: Yandex Maps 49343981327 (address, 2nd floor, geo, phone), official site archive 2026-02-17,
    *   LinkedIn — VERIFIED. Hours 09:00–21:00: orginfo / Yandex; other directories give 07–21 / 08–21 — CONFLICTING
    * - Furqat 15A (Kingdom Kids): official site archive 2026-02-17, repet.uz; geo from orginfo
-   *   (listed there as "Furqat 15") — COMPANY_REPORTED. Some directories use M. Gʻafurov 15A — CONFLICTING
+   *   (listed there as "Furqat 15") — COMPANY_REPORTED. Some directories use M. G‘afurov 15A — CONFLICTING
    * - Qamarniso 12D (Medgorodok): owner answer + official site archive + LinkedIn — VERIFIED; geo: Yandex Maps
    *   114027726145. Other directories give 12 or 45 — CONFLICTING. Hours: UNVERIFIED (not published).
    *   No branch phone confirmed: the centre's numbers are shown, labelled as such.
@@ -66,14 +66,14 @@ window.KINGDOM_CONFIG = {
    */
   branches: [
     {
-      name: { uz: "Kingdom Education — Xalqlar doʻstligi", ru: "Kingdom Education — Халклар дустлиги", en: "Kingdom Education — Xalqlar Doʻstligi" },
+      name: { uz: "Kingdom Education — Xalqlar dōstligi", ru: "Kingdom Education — Халклар дустлиги", en: "Kingdom Education — Xalqlar Do‘stligi" },
       address: {
-        uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A-uy, 2-qavat",
+        uz: "Toşkent, Çilonzor tumani, Furqat kōçasi, 11A-uy, 2-qavat",
         ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 11А, 2-й этаж",
         en: "11A Furqat street, 2nd floor, Chilanzar district, Tashkent",
       },
-      landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi va saroyi", ru: "Ориентир: метро и дворец «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station and palace" },
-      hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
+      landmark: { uz: "Mōljal: “Xalqlar dōstligi” metrosi va saroyi", ru: "Ориентир: метро и дворец «Халклар дустлиги»", en: "Landmark: Xalqlar Do‘stligi metro station and palace" },
+      hours: { uz: "Du–Şa 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
       phone: "+998 78 113 70 09",
       academy: true,       // Kingdom Academy (IT va robototexnika) shu binoda — owner, 2026-12-29
       geo: { lat: 41.308232, lng: 69.244765 },
@@ -82,12 +82,12 @@ window.KINGDOM_CONFIG = {
     {
       name: { uz: "Kingdom Kids", ru: "Kingdom Kids", en: "Kingdom Kids" },
       address: {
-        uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 15A",
+        uz: "Toşkent, Çilonzor tumani, Furqat kōçasi, 15A",
         ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 15А",
         en: "15A Furqat street, Chilanzar district, Tashkent",
       },
-      landmark: { uz: "Moʻljal: “Xalqlar doʻstligi” metrosi", ru: "Ориентир: метро «Халклар дустлиги»", en: "Landmark: Xalqlar Doʻstligi metro station" },
-      hours: { uz: "Du–Sha 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
+      landmark: { uz: "Mōljal: “Xalqlar dōstligi” metrosi", ru: "Ориентир: метро «Халклар дустлиги»", en: "Landmark: Xalqlar Do‘stligi metro station" },
+      hours: { uz: "Du–Şa 09:00–21:00", ru: "Пн–Сб 09:00–21:00", en: "Mon–Sat 09:00–21:00" },
       phone: "+998 93 500 22 00",
       geo: { lat: 41.30918, lng: 69.24363 },
       mapUrl: "https://yandex.uz/maps/?pt=69.24363,41.30918&z=17&l=map",
@@ -95,13 +95,13 @@ window.KINGDOM_CONFIG = {
     {
       name: { uz: "Kingdom Medgorodok", ru: "Kingdom Medgorodok", en: "Kingdom Medgorodok" },
       address: {
-        uz: "Toshkent, Olmazor tumani, Qamarniso koʻchasi, 12D",
+        uz: "Toşkent, Olmazor tumani, Qamarniso kōçasi, 12D",
         ru: "г. Ташкент, Алмазарский р-н, ул.\u00a0Камарнисо, 12Д",
         en: "12D Qamarniso street, Olmazor district, Tashkent",
       },
-      landmark: { uz: "Moʻljal: Medgorodok", ru: "Ориентир: Медгородок", en: "Landmark: Medgorodok" },
+      landmark: { uz: "Mōljal: Medgorodok", ru: "Ориентир: Медгородок", en: "Landmark: Medgorodok" },
       hours: null,         // tasdiqlanmagan — saytda "telefon orqali aniqlang" chiqadi
-      centerPhones: true,  // filialning oʻz raqami yoʻq: markaz raqamlari koʻrsatiladi
+      centerPhones: true,  // filialning o‘z raqami yo‘q: markaz raqamlari ko‘rsatiladi
       geo: { lat: 41.364387, lng: 69.183312 },
       mapUrl: "https://yandex.uz/maps/?pt=69.183312,41.364387&z=17&l=map",
     },
@@ -115,8 +115,8 @@ window.KINGDOM_CONFIG = {
   // Kurs kategoriyalari (nomlari i18n.js ichida).
   courseCategories: ["languages", "exams", "exact", "kids", "it"],
 
-  // Kurs nomi va tavsifi i18n.js ichida (id boʻyicha).
-  // language — oʻqitiladigan til (statistikadagi "tillar" soni shundan hisoblanadi).
+  // Kurs nomi va tavsifi i18n.js ichida (id bo‘yicha).
+  // language — o‘qitiladigan til (statistikadagi "tillar" soni shundan hisoblanadi).
   courses: [
     { id: "general-english",  category: "languages", mono: "EN", language: "en" },
     { id: "russian",          category: "languages", mono: "РУ", language: "ru" },
@@ -137,23 +137,23 @@ window.KINGDOM_CONFIG = {
 
   /* _sources: academy
    * - Kingdom Academy = Kingdom Education's IT and robotics direction; lessons in the Furqat 11A building
-   *   (Xalqlar doʻstligi); robotics course opened: owner brief + answer, 2026-12-29 — COMPANY_REPORTED
+   *   (Xalqlar do‘stligi); robotics course opened: owner brief + answer, 2026-12-29 — COMPANY_REPORTED
    * - age, duration, schedule, kit: not confirmed yet — null (site shows "telefon orqali aniqlang")
    * - other IT courses (programming, AI, electronics): NOT confirmed — do not add with status "active"
    */
   academy: {
     branch: 0, // branches[] index
-    // Kengayadigan katalog: faqat status "active" boʻlganlari saytda chiqadi.
+    // Kengayadigan katalog: faqat status "active" bo‘lganlari saytda chiqadi.
     // Yangi kurs: { id, status: "active", age, duration, schedule } + i18n.js courseItems.<id>.
     courses: [
       { id: "robotics", status: "active", age: null, duration: null, schedule: null },
     ],
-    // Oʻquvchilar loyihalari (faqat haqiqiy, ota-ona roziligi bilan). Boʻsh boʻlsa, boʻlim koʻrinmaydi.
+    // O‘quvchilar loyihalari (faqat haqiqiy, ota-ona roziligi bilan). Bo‘sh bo‘lsa, bo‘lim ko‘rinmaydi.
     // { title: {uz,ru,en}, text: {uz,ru,en}, image: "assets/img/academy/x.webp", width, height }
     projects: [],
   },
 
-  // Yangiliklar. Boʻsh boʻlsa, sahifada "tayyorlanmoqda" yozuvi chiqadi (sahifa menyuda yoʻq).
+  // Yangiliklar. Bo‘sh bo‘lsa, sahifada "tayyorlanmoqda" yozuvi chiqadi (sahifa menyuda yo‘q).
   // { date: "2027-01-15", title: {uz,ru,en}, text: {uz,ru,en}, image?, width?, height? }
   news: [],
 
@@ -172,19 +172,19 @@ window.KINGDOM_CONFIG = {
    * - official site archive, kingdomedu.uz snapshot 2026-02-17 | web archive | checked 2026-12-28 | COMPANY_REPORTED
    *   (one teacher and one student result). Owner decision 2026-12-28: not published until consent.
    */
-  // Oʻqituvchilar. Roʻyxat boʻsh boʻlsa, boʻlim saytda koʻrsatilmaydi.
+  // O‘qituvchilar. Ro‘yxat bo‘sh bo‘lsa, bo‘lim saytda ko‘rsatilmaydi.
   // Faqat haqiqiy maʼlumot yozing. photo, video va score ixtiyoriy.
   teachers: [
     // {
     //   name: { uz: "Ism Familiya", ru: "Имя Фамилия", en: "Name Surname" },
-    //   role: { uz: "Ingliz tili oʻqituvchisi", ru: "Преподаватель английского", en: "English teacher" },
+    //   role: { uz: "Ingliz tili ōqituvçisi", ru: "Преподаватель английского", en: "English teacher" },
     //   score: { uz: "IELTS 8.0", ru: "IELTS 8.0", en: "IELTS 8.0" },
     //   photo: "assets/img/teachers/name.jpg",   // 600×750
-    //   video: "assets/img/teachers/name.mp4",   // boʻlsa, katta rasm oʻrnida koʻrsatiladi
+    //   video: "assets/img/teachers/name.mp4",   // bo‘lsa, katta rasm o‘rnida ko‘rsatiladi
     // },
   ],
 
-  // "Kingdom hayoti" rasmlari. Roʻyxat boʻsh boʻlsa, rasm toʻri koʻrsatilmaydi
+  // "Kingdom hayoti" rasmlari. Ro‘yxat bo‘sh bo‘lsa, rasm to‘ri ko‘rsatilmaydi
   // (rasmlar sahifa pastida — footerda chiqadi). alt uch tilda ham yoziladi.
   gallery: [
     // {
@@ -195,8 +195,8 @@ window.KINGDOM_CONFIG = {
     // },
   ],
 
-  // Oʻquvchilar natijalari. Roʻyxat boʻsh boʻlsa, boʻlim saytda koʻrsatilmaydi.
-  // Faqat haqiqiy natija va oʻquvchi roziligi bilan. quote va image ixtiyoriy.
+  // O‘quvchilar natijalari. Ro‘yxat bo‘sh bo‘lsa, bo‘lim saytda ko‘rsatilmaydi.
+  // Faqat haqiqiy natija va o‘quvchi roziligi bilan. quote va image ixtiyoriy.
   results: [
     // {
     //   name: { uz: "Ism", ru: "Имя", en: "Name" },

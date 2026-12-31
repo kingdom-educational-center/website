@@ -31,6 +31,7 @@ tools/build.mjs         sahifalarni yigʻadi: header, footer, forma, SEO, JSON-L
 assets/js/config.js     kontaktlar, filiallar, kurslar, Academy, LEAD_ENDPOINT (yagona maʼlumot manbai)
 assets/js/i18n.js       barcha matnlar (uz / ru / en)
 assets/js/main.js       roʻyxatlar, til almashtirish, forma
+assets/js/scene.js      3D logotip (canvas) va bosh sahifadagi scroll sahnalari
 assets/css/style.css    dizayn
 docs/                   manbalar, tasdiqlanmagan maʼlumotlar, QA hisobotlari
 ```
@@ -50,4 +51,4 @@ Tayyor `*/index.html` fayllarini qoʻlda tahrirlamang — keyingi yigʻishda ust
 - `academy.projects`, `teachers`, `results`, `news`, `gallery` — faqat haqiqiy maʼlumot va rozilik bilan. Boʻsh boʻlsa boʻlim koʻrinmaydi.
 - Arizalar: `LEAD_ENDPOINT` (`null` — Telegram/telefon orqali qoʻlda yuborish taklif qilinadi). Payload: `name, phone, course, format, comment, lang, source`.
 
-Narxlar ataylab koʻrsatilmaydi. Oʻzbekcha matnda oʻ va gʻ uchun `ʻ` (U+02BB) ishlating.
+Narxlar ataylab koʻrsatilmaydi. Oʻzbekcha matn yangi alifboda yoziladi: `Ō ō`, `Ğ ğ`, `Ş ş`, `Ç ç`, `Ŋ ŋ` (yaxlit, precomposed belgilar); tutuq belgisi uchun `ʼ` (U+02BC). `ŋ` faqat bitta tovush boʻlganda: `Ingliz`, `imtihonga` kabi soʻzlarda `n` + `g` qoladi.
